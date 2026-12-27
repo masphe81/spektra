@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#CA2851">
+<title>SPEKTRA | SMP Negeri 1 Mlati</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23CA2851'/%3E%3Ctext x='50' y='70' font-size='58' font-family='Arial' font-weight='bold' fill='%23FFE2B3' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{--pri:#CA2851;--pri-d:#a51f41;--sec:#FF6766;--acc:#FFB173;--bg:#FFE2B3;--ink:#3b1420;--soft:#fff8ee;--side:264px;
+  --bs-primary:#CA2851;--bs-primary-rgb:202,40,81;--bs-body-font-family:'Plus Jakarta Sans',system-ui,sans-serif;--bs-body-color:#3b1420;--bs-border-radius:.7rem;--bs-link-color:#CA2851;--bs-link-color-rgb:202,40,81}
+body{background:var(--bg);font-size:.93rem}
+h1,h2,h3,h4,h5{font-weight:700;letter-spacing:-.01em}
+.btn-primary{--bs-btn-bg:var(--pri);--bs-btn-border-color:var(--pri);--bs-btn-hover-bg:var(--pri-d);--bs-btn-hover-border-color:var(--pri-d);--bs-btn-active-bg:var(--pri-d);--bs-btn-active-border-color:var(--pri-d);--bs-btn-disabled-bg:var(--pri);--bs-btn-disabled-border-color:var(--pri)}
+.btn-outline-primary{--bs-btn-color:var(--pri);--bs-btn-border-color:var(--pri);--bs-btn-hover-bg:var(--pri);--bs-btn-hover-border-color:var(--pri);--bs-btn-active-bg:var(--pri-d)}
+.form-control:focus,.form-select:focus,.form-check-input:focus{border-color:var(--sec);box-shadow:0 0 0 .2rem rgba(255,103,102,.25)}
+.form-check-input:checked{background-color:var(--pri);border-color:var(--pri)}
+.form-label{font-weight:600;font-size:.85rem;margin-bottom:.25rem}
+.card{border:0;border-radius:1rem;box-shadow:0 6px 24px -14px rgba(122,20,48,.35)}
+.nav-pills{--bs-nav-pills-link-active-bg:var(--pri)}.page-link{color:var(--pri)}.active>.page-link{background:var(--pri);border-color:var(--pri)}
+.dropdown-item.active,.dropdown-item:active{background:var(--pri)}
+
+/* kerangka */
+#app{min-height:100dvh;display:flex}
+.sidebar{width:var(--side);flex:none;background:linear-gradient(170deg,#CA2851,#8f1838);color:#fff;position:sticky;top:0;height:100dvh;overflow-y:auto;transition:width .2s;padding:.75rem}
+.brand{display:flex;align-items:center;gap:.7rem;padding:.4rem .25rem 1rem}
+.brand b{display:block;font-size:1.15rem;letter-spacing:.06em}.brand small{opacity:.85;font-size:.72rem;display:block;line-height:1.25}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--bg);color:var(--pri);display:grid;place-items:center;font-weight:800;font-size:1.3rem;flex:none;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+.nav-s a{display:flex;align-items:center;gap:.8rem;padding:.62rem .8rem;border-radius:.7rem;color:#fff;text-decoration:none;font-weight:600;white-space:nowrap;margin-bottom:2px}
+.nav-s a:hover{background:rgba(255,255,255,.14)}
+.nav-s a.active{background:var(--bg);color:var(--pri-d)}
+.nav-s i{font-size:1.1rem;width:1.3rem;text-align:center;flex:none}
+body.collapsed .sidebar{width:72px}
+body.collapsed .sidebar .lbl,body.collapsed .sidebar .brand>div:last-child{display:none}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:1020;background:rgba(255,248,238,.96);border-bottom:1px solid rgba(202,40,81,.15);padding:.5rem 1rem;display:flex;align-items:center;gap:.6rem}
+.topbar .title{font-weight:800;color:var(--pri);line-height:1.1}
+.topbar .title small{display:block;font-weight:500;color:var(--ink);font-size:.72rem}
+.iconbtn{border:0;background:transparent;width:40px;height:40px;border-radius:50%;font-size:1.2rem;color:var(--ink);position:relative}
+.iconbtn:hover{background:var(--bg)}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:800;flex:none}
+#view{padding:1.25rem;max-width:1280px;width:100%;margin:0 auto}
+.page-head{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;justify-content:space-between;margin-bottom:1rem}
+.page-head h1{font-size:1.5rem;margin:0}.page-head p{margin:.15rem 0 0;opacity:.75}
+.bottomnav{display:none}
+
+/* kartu statistik */
+.stat{display:flex;flex-direction:row;align-items:center;gap:.8rem;padding:1rem;height:100%}
+.stat i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;background:var(--bg);color:var(--pri);flex:none}
+.stat b{font-size:1.5rem;line-height:1.1;display:block}.stat span{font-size:.78rem;opacity:.75}
+.chart-box{position:relative;height:280px}
+
+/* tabel */
+.table thead th{background:#fdeede;font-size:.8rem;white-space:nowrap;cursor:default;vertical-align:middle}
+.table th[data-sort]{cursor:pointer;user-select:none}
+.table td{vertical-align:middle}
+.empty{text-align:center;padding:2.5rem 1rem;opacity:.8}.empty i{font-size:2.4rem;color:var(--sec);display:block;margin-bottom:.5rem}
+.seg .btn{min-width:40px;font-weight:700}
+.st-H.on{background:#1f7a4d;color:#fff;border-color:#1f7a4d}.st-I.on{background:#a8620c;color:#fff;border-color:#a8620c}
+.st-S.on{background:#2467a8;color:#fff;border-color:#2467a8}.st-A.on{background:#b42318;color:#fff;border-color:#b42318}
+.chip{display:inline-block;padding:.12rem .6rem;border-radius:99px;font-size:.75rem;font-weight:700;background:var(--bg);white-space:nowrap}
+.chip.ok{background:#d9f2e3;color:#14603a}.chip.no{background:#fde0df;color:#9b1c13}
+
+/* jurnal bergaya buku */
+.journal{background:#fffdf8;border-left:6px solid var(--pri);border-radius:.6rem 1rem 1rem .6rem}
+.journal dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--pri);margin-top:.6rem}
+.journal dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px dashed #e8cdb0;padding-bottom:.35rem}
+.photos{display:flex;flex-wrap:wrap;gap:.5rem}.photos img{width:104px;height:80px;object-fit:cover;border-radius:.5rem;cursor:zoom-in}
+.photo-item{position:relative}.photo-item button{position:absolute;top:-6px;right:-6px;border:0;border-radius:50%;width:22px;height:22px;background:var(--pri);color:#fff;line-height:1}
+
+/* skeleton & loading */
+.sk{height:1rem;border-radius:.5rem;background:linear-gradient(90deg,#f6ddc0 25%,#fff0dc 50%,#f6ddc0 75%);background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:.8rem}
+@keyframes sk{to{background-position:-200% 0}}
+#loading{position:fixed;inset:0;background:rgba(59,20,32,.35);z-index:2000;display:grid;place-items:center}
+
+/* login */
+#auth{min-height:100dvh;display:grid;place-items:center;padding:1rem}
+.auth-card{width:min(880px,100%);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;background:#fff}
+.auth-hero{background:linear-gradient(140deg,#CA2851,#FF6766);color:#fff;padding:2.5rem;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center}
+.auth-form{padding:2.25rem}
+
+#printArea{display:none}
+[hidden]{display:none!important}
+
+@media (max-width:991.98px){
+  .sidebar{display:none}
+  .bottomnav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;bottom:0;left:0;right:0;z-index:1030;background:#fff;border-top:1px solid #f0d5bb;padding:.3rem .2rem calc(.3rem + env(safe-area-inset-bottom))}
+  .bottomnav a,.bottomnav button{border:0;background:none;text-align:center;font-size:.68rem;font-weight:600;color:var(--ink);text-decoration:none;min-width:0}
+  .bottomnav i{display:block;font-size:1.25rem}.bottomnav .active{color:var(--pri)}
+  #view{padding:.9rem .8rem 6rem}
+}
+@media (max-width:767.98px){
+  .auth-card{grid-template-columns:1fr}.auth-hero{padding:1.5rem}.auth-form{padding:1.5rem}
+  .topbar .title small,.topbar .uname{display:none}
+  /* tabel berubah menjadi kartu agar tidak terpotong di HP */
+  table.rtable thead{display:none}
+  table.rtable,table.rtable tbody,table.rtable tr,table.rtable td{display:block;width:100%}
+  table.rtable tr{border:1px solid #f0d5bb;border-radius:.8rem;margin-bottom:.6rem;padding:.35rem .25rem;background:#fff}
+  table.rtable td{display:flex;justify-content:space-between;align-items:center;gap:.8rem;border:0;padding:.3rem .6rem;text-align:right;overflow-wrap:anywhere}
+  table.rtable td::before{content:attr(data-label);font-weight:700;font-size:.74rem;text-align:left;opacity:.65;flex:none;max-width:45%}
+}
+@media print{
+  body{background:#fff}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;font:11pt 'Times New Roman',serif;color:#000}
+  #printArea table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:9.5pt}
+  #printArea th,#printArea td{border:1px solid #555;padding:3px 5px;vertical-align:top;white-space:pre-wrap}
+  #printArea th{background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea tr{break-inside:avoid}
+  .kop{text-align:center;border-bottom:3px double #000;margin-bottom:10px;padding-bottom:6px}
+  .ttd{display:flex;justify-content:space-between;margin-top:28px;break-inside:avoid}.ttd div{text-align:center;min-width:220px}
+  @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+
+<section id="auth">
+  <div class="card auth-card">
+    <div class="auth-hero">
+      <div class="logo mb-3 js-logo" style="width:72px;height:72px;font-size:2rem">S</div>
+      <h1 class="fw-bolder mb-1" style="letter-spacing:.08em">SPEKTRA</h1>
+      <p class="mb-1 fw-semibold">Sistem Pengelolaan Kegiatan Ekstrakurikuler</p>
+      <p class="mb-0 opacity-75">SMP Negeri 1 Mlati</p>
+    </div>
+    <div class="auth-form">
+      <h2 class="h4">Masuk</h2>
+      <p class="text-secondary small" id="authMsg">Memuat...</p>
+      <form id="loginForm" hidden novalidate>
+        <label class="form-label" for="lUser">Email atau username</label>
+        <input class="form-control mb-3" id="lUser" autocomplete="username" required>
+        <label class="form-label" for="lPass">Password</label>
+        <div class="input-group mb-2">
+          <input class="form-control" id="lPass" type="password" autocomplete="current-password" required>
+          <button class="btn btn-outline-secondary" type="button" id="togglePass" aria-label="Tampilkan password"><i class="bi bi-eye"></i></button>
+        </div>
+        <div class="text-end mb-3"><button type="button" class="btn btn-link btn-sm p-0" id="forgot">Lupa password?</button></div>
+        <div class="alert alert-danger py-2 small" id="authErr" hidden role="alert"></div>
+        <button class="btn btn-primary w-100" id="loginBtn">Masuk</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <aside class="sidebar" aria-label="Menu utama">
+    <div class="brand"><div class="logo js-logo">S</div><div><b>SPEKTRA</b><small>SMP Negeri 1 Mlati</small></div></div>
+    <nav class="nav-s" id="navSide"></nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="iconbtn d-none d-lg-block" id="collapseBtn" aria-label="Ciutkan atau lebarkan menu"><i class="bi bi-layout-sidebar"></i></button>
+      <button class="iconbtn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#drawer" aria-label="Buka menu"><i class="bi bi-list"></i></button>
+      <div class="logo js-logo" style="width:36px;height:36px;font-size:1.1rem">S</div>
+      <div class="title">SPEKTRA<small>Sistem Pengelolaan Kegiatan Ekstrakurikuler</small></div>
+      <div class="ms-auto d-flex align-items-center gap-1">
+        <span class="chip d-none d-md-inline-block" id="periodChip"></span>
+        <div class="dropdown">
+          <button class="iconbtn" data-bs-toggle="dropdown" id="bell" aria-label="Notifikasi"><i class="bi bi-bell"></i><span class="position-absolute top-0 end-0 badge rounded-pill text-bg-danger" id="bellCount" hidden></span></button>
+          <div class="dropdown-menu dropdown-menu-end p-0 shadow" style="width:min(340px,90vw);max-height:60vh;overflow:auto" id="notifList"></div>
+        </div>
+        <div class="dropdown">
+          <button class="btn d-flex align-items-center gap-2 p-1" data-bs-toggle="dropdown" aria-label="Profil"><span class="avatar" id="avatar"></span><span class="uname text-start small lh-sm"><b id="uName"></b><br><span id="uRole"></span></span></button>
+          <ul class="dropdown-menu dropdown-menu-end shadow">
+            <li><a class="dropdown-item" href="#profil"><i class="bi bi-person me-2"></i>Profil dan password</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item" data-act="logout"><i class="bi bi-box-arrow-right me-2"></i>Keluar</button></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<nav class="bottomnav" id="navBottom" hidden></nav>
+
+<div class="offcanvas offcanvas-start text-white" tabindex="-1" id="drawer" style="background:#a81f43;width:280px">
+  <div class="offcanvas-header"><div class="brand p-0"><div class="logo js-logo">S</div><div><b>SPEKTRA</b><small>SMP Negeri 1 Mlati</small></div></div><button class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup"></button></div>
+  <div class="offcanvas-body"><nav class="nav-s" id="navDrawer"></nav></div>
+</div>
+
+<div class="modal fade" id="modal" tabindex="-1" aria-labelledby="mTitle">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg modal-fullscreen-sm-down">
+    <form class="modal-content" id="mForm" novalidate>
+      <div class="modal-header"><h2 class="modal-title h5" id="mTitle"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+      <div class="modal-body"><div class="alert alert-danger py-2" id="mErr" hidden role="alert"></div><div id="mBody"></div></div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Tutup</button><button class="btn btn-primary" id="mOk">Simpan</button></div>
+    </form>
+  </div>
+</div>
+
+<div id="loading" hidden><div class="spinner-border text-light" role="status" style="width:3rem;height:3rem"><span class="visually-hidden">Memproses...</span></div></div>
+<div id="printArea"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script type="module">
+/* =====================================================================
+   SPEKTRA - Sistem Pengelolaan Kegiatan Ekstrakurikuler SMPN 1 Mlati
+   Modul: 1) Konfigurasi  2) Utilitas  3) Data (Firestore)  4) Komponen UI
+          5) Dashboard    6) Data master  7) Kegiatan  8) Laporan  9) Aplikasi
+   Keamanan sesungguhnya ada di firestore.rules & storage.rules.
+   ===================================================================== */
+import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, query, where, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getStorage, ref, uploadString, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+
+/* ---------- 1. KONFIGURASI ---------- */
+const firebaseConfig = {
+  apiKey: "AIzaSyBuANSobKe073vKf1XJV62HoicDndZgxFk",
+  authDomain: "spektra-eccf8.firebaseapp.com",
+  projectId: "spektra-eccf8",
+  storageBucket: "spektra-eccf8.firebasestorage.app",
+  messagingSenderId: "148438487804",
+  appId: "1:148438487804:web:faff70c7fccffe8f6a3d79"
+};
+const CONFIG = {
+  school: 'SMP Negeri 1 Mlati',
+  useStorage: true,          // jika unggah ke Storage gagal (paket Spark), foto otomatis disimpan di Firestore
+  useFunctions: false,       // true bila Cloud Functions (folder functions) sudah di-deploy
+  functionsRegion: 'asia-southeast2'
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+storage.maxUploadRetryTime = 8000;
+
+/* ---------- 2. UTILITAS ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const dstr = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => dstr(new Date());
+const fdate = (s, o = { day: 'numeric', month: 'short', year: 'numeric' }) => s ? new Intl.DateTimeFormat('id-ID', o).format(new Date(s + 'T00:00:00')) : '-';
+const millis = t => (t && t.toMillis ? t.toMillis() : 0);
+const fnum = n => (n === null || n === undefined || n === '') ? '-' : Number(n).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'data';
+const byText = (a, b) => String(a).localeCompare(String(b), 'id', { numeric: true });
+const sortBy = (arr, f) => [...arr].sort((a, b) => byText(f(a), f(b)));
+const chunk = (arr, n) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n));
+const initials = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+
+const STATUS = { H: 'Hadir', I: 'Izin', S: 'Sakit', A: 'Alpa' };
+const DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+const ASPECTS = [['attendance_score', 'Kehadiran'], ['discipline_score', 'Kedisiplinan'], ['participation_score', 'Keaktifan'], ['teamwork_score', 'Kerja sama'], ['skill_score', 'Keterampilan'], ['responsibility_score', 'Tanggung jawab']];
+const PREDICATE_TEXT = { A: 'Sangat Baik', B: 'Baik', C: 'Cukup', D: 'Perlu Bimbingan' };
+const predicate = n => n === null ? '' : n >= 85 ? 'A' : n >= 75 ? 'B' : n >= 65 ? 'C' : 'D';
+
+/* Notifikasi & konfirmasi (SweetAlert2) */
+const toast = (title, icon = 'success') => Swal.fire({ toast: true, position: 'top-end', icon, title, showConfirmButton: false, timer: 3500, timerProgressBar: true });
+const confirmBox = async (title, text, ok = 'Ya, hapus') => (await Swal.fire({ icon: 'warning', title, text, showCancelButton: true, confirmButtonText: ok, cancelButtonText: 'Batal', confirmButtonColor: '#CA2851' })).isConfirmed;
+const ERRORS = {
+  'auth/invalid-credential': 'Email/username atau password salah.', 'auth/wrong-password': 'Password salah.', 'auth/user-not-found': 'Akun tidak ditemukan.',
+  'auth/invalid-email': 'Format email tidak valid.', 'auth/email-already-in-use': 'Email sudah terdaftar di Firebase Authentication.',
+  'auth/weak-password': 'Password minimal 6 karakter.', 'auth/too-many-requests': 'Terlalu banyak percobaan. Coba lagi beberapa menit.',
+  'auth/network-request-failed': 'Tidak ada koneksi internet.',
+  'permission-denied': 'Akses ditolak oleh aturan keamanan.', 'unavailable': 'Server tidak dapat dihubungi. Periksa internet.'
+};
+const errText = e => ERRORS[e?.code] || e?.message || 'Terjadi kesalahan.';
+let busyCount = 0;
+/* Jalankan proses async dengan indikator loading dan penanganan error seragam */
+async function busy(fn, okMsg) {
+  busyCount++; $('#loading').hidden = false;
+  try { const r = await fn(); if (okMsg) toast(okMsg); return r; }
+  catch (e) { console.warn(e); Swal.fire({ icon: 'error', title: 'Gagal', text: errText(e), confirmButtonColor: '#CA2851' }); return false; }
+  finally { if (--busyCount === 0) $('#loading').hidden = true; }
+}
+
+/* ---------- 3. DATA ---------- */
+const COL = { years: 'academic_years', semesters: 'semesters', ekskul: 'extracurriculars', classes: 'classes', students: 'students', users: 'users', enrollments: 'enrollments', attendance: 'attendance', journals: 'journals', grades: 'grades', logs: 'activity_logs' };
+const PERIODIC = ['enrollments', 'attendance', 'journals', 'grades', 'logs'];   // difilter per semester
+const state = {
+  me: null, settings: {}, school: {}, period: { yearId: '', semId: '' }, data: {}, ready: {},
+  tables: {}, ui: { ek: '', date: today(), session: '1', month: '', att: {}, grade: {}, tab: 'input' }, dirty: false
+};
+const D = name => state.data[name] || [];
+const byId = (name, id) => D(name).find(x => x.id === id);
+const isAdmin = () => state.me?.role === 'admin';
+const nameOf = {
+  year: id => byId('years', id)?.year_name || '-',
+  sem: id => byId('semesters', id)?.name || '-',
+  cls: id => byId('classes', id)?.class_name || '-',
+  ek: id => byId('ekskul', id)?.name || '-',
+  student: id => byId('students', id)?.name || D('enrollments').find(e => e.student_id === id)?.student_name || '(siswa dihapus)'
+};
+const periodText = () => `${nameOf.year(state.period.yearId)} - Semester ${nameOf.sem(state.period.semId)}`;
+/* Ekstrakurikuler yang boleh diakses pengguna saat ini */
+const myEkskul = () => sortBy(D('ekskul').filter(e => isAdmin() || e.teacher_id === state.me.uid), e => e.name);
+const canWritePeriod = () => isAdmin() || state.period.semId === state.settings.active_semester_id;
+
+const meta = isNew => ({ updatedAt: serverTimestamp(), updatedBy: state.me.uid, ...(isNew ? { createdAt: serverTimestamp(), createdBy: state.me.uid } : {}) });
+const newId = name => doc(collection(db, COL[name])).id;
+const docRef = (name, id) => doc(db, COL[name], id);
+async function save(name, id, data, isNew) {
+  id = id || newId(name);
+  await setDoc(docRef(name, id), { id, ...data, ...meta(isNew) }, { merge: true });
+  return id;
+}
+const remove = (name, id) => deleteDoc(docRef(name, id));
+/* Tulis banyak dokumen. Guru dibatasi 12 per batch karena Security Rules membatasi get()/exists() per batch. */
+async function writeMany(ops) {
+  for (const part of chunk(ops, isAdmin() ? 400 : 12)) {
+    const b = writeBatch(db);
+    part.forEach(o => o.del ? b.delete(docRef(o.col, o.id)) : b.set(docRef(o.col, o.id), { id: o.id, ...o.data, ...meta(o.isNew) }, { merge: true }));
+    await b.commit();
+  }
+}
+/* Aktivitas terbaru / notifikasi (kegagalan log tidak membatalkan data utama) */
+async function log(action, ekId = '') {
+  try { await setDoc(doc(collection(db, COL.logs)), { action, extracurricular_id: ekId, semester_id: state.settings.active_semester_id || '', user_name: state.me.name, createdBy: state.me.uid, createdAt: serverTimestamp() }); }
+  catch (e) { console.warn('log', e); }
+}
+
+/* --- Listener realtime --- */
+const listeners = {};
+function stop(key) { (listeners[key] || []).forEach(u => u()); delete listeners[key]; }
+function watch(name, queries) {
+  stop(name);
+  const parts = queries.map(() => null);
+  const publish = () => {
+    if (parts.some(p => p === null)) return;
+    state.data[name] = parts.flat(); state.ready[name] = true; onData(name);
+  };
+  if (!queries.length) { state.data[name] = []; state.ready[name] = true; listeners[name] = []; onData(name); return; }
+  state.ready[name] = false;
+  listeners[name] = queries.map((q, i) => onSnapshot(q, snap => { parts[i] = snap.docs.map(d => ({ ...d.data({ serverTimestamps: 'estimate' }), id: d.id })); publish(); },
+    err => { console.warn(name, err); parts[i] = []; publish(); toast(`Gagal memuat ${name}: ${errText(err)}`, 'error'); }));
+}
+const col = name => collection(db, COL[name]);
+function watchMaster() {
+  const uid = state.me.uid;
+  ['years', 'semesters', 'classes', 'students'].forEach(n => watch(n, [col(n)]));
+  watch('ekskul', [isAdmin() ? col('ekskul') : query(col('ekskul'), where('teacher_id', '==', uid))]);
+  if (isAdmin()) watch('users', [col('users')]); else { state.data.users = [state.me]; state.ready.users = true; }
+}
+let periodKey = '';
+function watchPeriod() {
+  const sem = state.period.semId;
+  if (!state.ready.ekskul) return;
+  const eks = isAdmin() ? [] : myEkskul().map(e => e.id);
+  const key = sem + '|' + eks.join();
+  if (key === periodKey) return;
+  periodKey = key;
+  PERIODIC.forEach(n => {
+    if (!sem) return watch(n, []);
+    if (isAdmin()) return watch(n, [n === 'logs' ? query(col(n), orderBy('createdAt', 'desc'), limit(30)) : query(col(n), where('semester_id', '==', sem))]);
+    watch(n, eks.map(id => query(col(n), where('extracurricular_id', '==', id), where('semester_id', '==', sem))));
+  });
+}
+
+/* ---------- 4. KOMPONEN UI ---------- */
+const emptyState = (title, text = '', icon = 'inbox') => `<div class="empty"><i class="bi bi-${icon}"></i><b>${esc(title)}</b><div class="small">${esc(text)}</div></div>`;
+const skeleton = () => `<div class="card p-3">${'<div class="sk"></div>'.repeat(6)}</div>`;
+const head = (title, sub = '', actions = '') => `<div class="page-head"><div><h1>${esc(title)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</div><div class="d-flex flex-wrap gap-2">${actions}</div></div>`;
+const btn = (act, label, icon, cls = 'btn-primary', attrs = '') => `<button type="button" class="btn ${cls}" data-act="${act}" ${attrs}><i class="bi bi-${icon}${label ? ' me-1' : ''}"></i>${label}</button>`;
+const iconBtn = (act, id, icon, label, cls = 'btn-outline-primary') => `<button type="button" class="btn btn-sm ${cls}" data-act="${act}" data-id="${esc(id)}" title="${label}" aria-label="${label}"><i class="bi bi-${icon}"></i></button>`;
+const opts = (list, sel, all) => (all !== undefined ? `<option value="">${esc(all)}</option>` : '') + list.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(sel) ? ' selected' : ''}>${esc(l)}</option>`).join('');
+const chipStatus = v => `<span class="chip ${/^(aktif|A|B)$/.test(v) ? 'ok' : /^(nonaktif|keluar|D)$/.test(v) ? 'no' : ''}">${esc(v || '-')}</span>`;
+
+/* Tabel dengan pencarian, filter, sorting, pagination.
+   cfg: {key, rows, cols:[{t, v:row=>nilai, h?:row=>html}], filters:[{id,label,options,get}], actions?:row=>html, empty:[judul,teks]} */
+function table(host, cfg) {
+  const st = state.tables[cfg.key] ||= { q: '', page: 1, sort: -1, dir: 1, f: {} };
+  host.innerHTML = `<div class="card p-3">
+    <div class="row g-2 mb-2"><div class="col-12 col-md"><input type="search" class="form-control" placeholder="Cari..." aria-label="Cari" value="${esc(st.q)}" data-q></div>
+    ${(cfg.filters || []).map(f => `<div class="col-6 col-md-3"><select class="form-select" aria-label="${f.label}" data-f="${f.id}">${opts(f.options, st.f[f.id], 'Semua ' + f.label)}</select></div>`).join('')}</div>
+    <div data-body></div></div>`;
+  const body = $('[data-body]', host);
+  const draw = () => {
+    const q = st.q.trim().toLowerCase();
+    let rows = cfg.rows.filter(r => (cfg.filters || []).every(f => !st.f[f.id] || String(f.get(r)) === st.f[f.id]) && (!q || cfg.cols.some(c => String(c.v(r)).toLowerCase().includes(q))));
+    if (st.sort >= 0 && cfg.cols[st.sort]) rows.sort((a, b) => st.dir * byText(cfg.cols[st.sort].v(a) ?? '', cfg.cols[st.sort].v(b) ?? ''));
+    const pages = Math.max(1, Math.ceil(rows.length / 10)); st.page = Math.min(st.page, pages);
+    const view = rows.slice((st.page - 1) * 10, st.page * 10);
+    if (!rows.length) { body.innerHTML = cfg.rows.length ? emptyState('Tidak ada yang cocok', 'Ubah kata kunci atau filter.', 'search') : emptyState(...(cfg.empty || ['Belum ada data'])); return; }
+    body.innerHTML = `<div class="table-responsive"><table class="table table-hover rtable mb-2"><thead><tr><th>No</th>${cfg.cols.map((c, i) => `<th data-sort="${i}">${esc(c.t)} <i class="bi bi-${st.sort === i ? (st.dir > 0 ? 'caret-up-fill' : 'caret-down-fill') : 'arrow-down-up opacity-25'}"></i></th>`).join('')}${cfg.actions ? '<th>Aksi</th>' : ''}</tr></thead>
+      <tbody>${view.map((r, i) => `<tr><td data-label="No">${(st.page - 1) * 10 + i + 1}</td>${cfg.cols.map(c => `<td data-label="${esc(c.t)}">${c.h ? c.h(r) : esc(c.v(r))}</td>`).join('')}${cfg.actions ? `<td data-label="Aksi"><div class="d-flex gap-1 flex-wrap justify-content-end justify-content-md-start">${cfg.actions(r)}</div></td>` : ''}</tr>`).join('')}</tbody></table></div>
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small"><span>${rows.length} data</span>${pages > 1 ? `<div class="btn-group btn-group-sm"><button class="btn btn-outline-primary" data-pg="-1" ${st.page === 1 ? 'disabled' : ''}>&laquo;</button><button class="btn btn-outline-primary" disabled>${st.page} / ${pages}</button><button class="btn btn-outline-primary" data-pg="1" ${st.page === pages ? 'disabled' : ''}>&raquo;</button></div>` : ''}</div>`;
+  };
+  host.oninput = e => { if (e.target.dataset.q !== undefined) { st.q = e.target.value; st.page = 1; draw(); } };
+  host.onchange = e => { if (e.target.dataset.f) { st.f[e.target.dataset.f] = e.target.value; st.page = 1; draw(); } };
+  host.onclick = e => {
+    const s = e.target.closest('[data-sort]'), p = e.target.closest('[data-pg]');
+    if (s) { const i = +s.dataset.sort; st.dir = st.sort === i ? -st.dir : 1; st.sort = i; draw(); }
+    if (p) { st.page += +p.dataset.pg; draw(); }
+  };
+  draw();
+}
+
+/* Form dalam modal Bootstrap.
+   fields: {n, l, type, options, value, req, col, help, min, max}  |  onSubmit(values) -> string pesan error | void */
+let modalSubmit = null;
+const modal = () => bootstrap.Modal.getOrCreateInstance($('#modal'));
+function fieldHTML(f) {
+  const id = 'f_' + f.n, req = f.req ? 'required' : '', v = f.value ?? '';
+  const extra = ['min', 'max', 'maxlength', 'pattern', 'placeholder', 'accept'].map(k => f[k] !== undefined ? `${k}="${esc(f[k])}"` : '').join(' ') + (f.readonly ? ' readonly' : '') + (f.multiple ? ' multiple' : '');
+  let input;
+  if (f.type === 'select') input = `<select class="form-select" id="${id}" name="${f.n}" ${req}>${opts(f.options, v, f.all)}</select>`;
+  else if (f.type === 'textarea') input = `<textarea class="form-control" id="${id}" name="${f.n}" rows="${f.rows || 3}" maxlength="${f.maxlength || 3000}" ${req}>${esc(v)}</textarea>`;
+  else if (f.type === 'checks') input = `<div class="border rounded p-2" style="max-height:180px;overflow:auto">${f.options.map(([ov, ol]) => `<label class="form-check"><input class="form-check-input" type="checkbox" name="${f.n}" value="${esc(ov)}" ${(v || []).includes(ov) ? 'checked' : ''}> <span class="form-check-label">${esc(ol)}</span></label>`).join('') || '<span class="small">Belum ada pilihan.</span>'}</div>`;
+  else input = `<input class="form-control" type="${f.type || 'text'}" id="${id}" name="${f.n}" ${f.type === 'file' ? '' : `value="${esc(v)}"`} ${extra} ${req}>`;
+  return `<div class="col-12 col-md-${f.col || 6}"><label class="form-label" for="${id}">${esc(f.l)}${f.req ? ' *' : ''}</label>${input}${f.help ? `<div class="form-text">${esc(f.help)}</div>` : ''}</div>`;
+}
+function openModal({ title, html, ok = 'Simpan', onSubmit = null, after }) {
+  $('#mTitle').textContent = title; $('#mBody').oninput = null; $('#mBody').innerHTML = html; $('#mErr').hidden = true;
+  $('#mOk').hidden = !onSubmit; $('#mOk').textContent = ok; modalSubmit = onSubmit;
+  modal().show(); after?.($('#mBody'));
+}
+const openForm = ({ title, fields, onSubmit, ok, after }) => openModal({ title, ok, after, onSubmit, html: `<div class="row g-3">${fields.map(fieldHTML).join('')}</div>` });
+$('#mForm').addEventListener('submit', async e => {
+  e.preventDefault(); if (!modalSubmit) return;
+  const form = e.target, err = $('#mErr'); err.hidden = true;
+  const bad = [...form.elements].find(el => el.willValidate && !el.checkValidity());
+  const show = m => { err.textContent = m; err.hidden = false; err.scrollIntoView({ block: 'nearest' }); };
+  if (bad) { bad.focus(); return show(`${bad.labels?.[0]?.textContent.replace(' *', '') || 'Isian'}: ${bad.validationMessage}`); }
+  const values = {};
+  [...form.elements].forEach(el => {
+    if (!el.name) return;
+    if (el.type === 'checkbox') { values[el.name] ||= []; if (el.checked) values[el.name].push(el.value); }
+    else if (el.type === 'file') values[el.name] = [...el.files];
+    else values[el.name] = el.value.trim();
+  });
+  const missing = $$('[required]', form).find(el => !el.value.trim());
+  if (missing) return show('Lengkapi semua isian bertanda *.');
+  const okBtn = $('#mOk'); okBtn.disabled = true;
+  try {
+    const r = await busy(async () => { const msg = await modalSubmit(values); if (typeof msg === 'string') { show(msg); return false; } return true; });
+    if (r) modal().hide();
+  } finally { okBtn.disabled = false; }
+});
+
+/* Kompres gambar di browser sebelum diunggah */
+function compressImage(file, max = 1000, quality = .72, type = 'image/jpeg') {
+  return new Promise((res, rej) => {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return rej(new Error('File harus JPG, PNG, atau WebP.'));
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res(c.toDataURL(type, quality));
+    };
+    img.onerror = () => rej(new Error('Gambar tidak dapat dibaca.'));
+    img.src = url;
+  });
+}
+const safeImg = u => (/^(https:\/\/|data:image\/(jpeg|png|webp);base64,)/.test(u || '') ? u : '');
+
+const charts = [];
+function chart(canvas, type, labels, data, colors, extra = {}) {
+  if (!canvas) return;
+  charts.push(new Chart(canvas, { type, data: { labels, datasets: [{ label: extra.label || 'Jumlah', data, backgroundColor: colors, borderRadius: type === 'bar' ? 8 : 0 }] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: type !== 'bar', position: 'bottom' } }, ...(type === 'bar' ? { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } : {}) } }));
+}
+
+/* ---------- 5. DASHBOARD ---------- */
+const PAGES = {};      // route -> {label, icon, roles, render(el)}
+const ACTIONS = {};    // data-act -> fungsi(elemen)
+
+/* Statistik kehadiran dari catatan absensi */
+function attStats(list) {
+  const c = { H: 0, I: 0, S: 0, A: 0 };
+  list.forEach(a => c[a.status]++);
+  const meetings = new Set(list.map(a => `${a.extracurricular_id}|${a.date}|${a.session}`)).size;
+  return { ...c, total: list.length, meetings, pct: list.length ? Math.round(c.H / list.length * 1000) / 10 : null };
+}
+const meetingKeys = ekId => new Set([...D('attendance').filter(a => a.extracurricular_id === ekId).map(a => a.date), ...D('journals').filter(j => j.extracurricular_id === ekId).map(j => j.date)]);
+const activeEnroll = () => D('enrollments').filter(e => e.status === 'aktif');
+const statCard = (icon, value, label) => `<div class="col-6 col-md-4 col-xl-3"><div class="card stat"><i class="bi bi-${icon}"></i><div><b>${value}</b><span>${label}</span></div></div></div>`;
+const panel = (title, body, cls = 'col-lg-6') => `<div class="col-12 ${cls}"><div class="card p-3 h-100"><h2 class="h6">${title}</h2>${body}</div></div>`;
+const when = t => millis(t) ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(millis(t)) : '';
+const sortedLogs = () => [...D('logs')].sort((a, b) => millis(b.createdAt) - millis(a.createdAt));
+const logList = n => sortedLogs().slice(0, n).map(l => `<div class="border-bottom py-2"><div>${esc(l.action)}</div><div class="small opacity-75">${esc(l.user_name)} · ${when(l.createdAt)}</div></div>`).join('') || emptyState('Belum ada aktivitas', '', 'activity');
+const attChart = s => s.total ? chart($('#cAtt'), 'doughnut', Object.values(STATUS), [s.H, s.I, s.S, s.A], ['#1f7a4d', '#FFB173', '#2467a8', '#CA2851'])
+  : ($('#cAtt').parentElement.innerHTML = emptyState('Belum ada data kehadiran', '', 'pie-chart'));
+
+PAGES.dashboard = { label: 'Dashboard', icon: 'speedometer2', roles: ['admin', 'guru'], render(el) { isAdmin() ? dashAdmin(el) : dashGuru(el); } };
+
+function dashAdmin(el) {
+  const s = attStats(D('attendance')), en = activeEnroll();
+  const eks = sortBy(D('ekskul').filter(e => e.status === 'aktif'), e => e.name);
+  const meetings = D('ekskul').reduce((n, e) => n + meetingKeys(e.id).size, 0);
+  const setup = [!state.period.semId && ['#tahun', 'Buat dan aktifkan tahun pelajaran & semester'], !D('classes').length && ['#kelas', 'Tambahkan kelas'],
+    !D('students').length && ['#siswa', 'Tambahkan atau impor data siswa'], !D('users').some(u => u.role === 'guru') && ['#guru', 'Buat akun guru pembina'], !D('ekskul').length && ['#ekskul', 'Tambahkan ekstrakurikuler']].filter(Boolean);
+  el.innerHTML = head('Dashboard Admin', periodText()) +
+    (setup.length ? `<div class="alert alert-warning"><b>Langkah awal:</b> ${setup.map(([h, t]) => `<a class="alert-link me-3 d-inline-block" href="${h}">${t}</a>`).join('')}</div>` : '') +
+    `<div class="row g-3 mb-3">
+      ${statCard('people', D('students').filter(x => x.status === 'aktif').length, 'Total siswa aktif')}
+      ${statCard('person-badge', D('users').filter(u => u.role === 'guru').length, 'Guru ekstrakurikuler')}
+      ${statCard('trophy', D('ekskul').length, 'Jenis ekstrakurikuler')}
+      ${statCard('person-check', new Set(en.map(e => e.student_id)).size, `Peserta (${en.length} keikutsertaan)`)}
+      ${statCard('door-open', D('classes').filter(c => c.academic_year_id === state.period.yearId).length, 'Total kelas')}
+      ${statCard('calendar-check', meetings, 'Kegiatan terlaksana')}
+      ${statCard('check-circle', s.pct === null ? '-' : fnum(s.pct) + '%', 'Persentase hadir')}
+      ${statCard('x-circle', s.I + s.S + s.A, 'Catatan tidak hadir')}
+    </div><div class="row g-3">
+      ${panel('Peserta tiap ekstrakurikuler', '<div class="chart-box"><canvas id="cPes"></canvas></div>')}
+      ${panel('Grafik kehadiran siswa', '<div class="chart-box"><canvas id="cAtt"></canvas></div>')}
+      ${panel('Rekap kehadiran siswa', `<div class="d-flex flex-wrap gap-2">${Object.entries(STATUS).map(([k, l]) => `<span class="chip">${l}: ${s[k]}</span>`).join('')}</div>`)}
+      ${panel('Aktivitas terbaru', logList(8))}
+    </div>`;
+  if (eks.length) chart($('#cPes'), 'bar', eks.map(e => e.name), eks.map(e => en.filter(x => x.extracurricular_id === e.id).length), '#CA2851', { label: 'Peserta' });
+  else $('#cPes').parentElement.innerHTML = emptyState('Belum ada ekstrakurikuler', '', 'bar-chart');
+  attChart(s);
+}
+
+/* Pemilih ekstrakurikuler (dipakai dashboard guru & halaman kegiatan) */
+function currentEk() {
+  const list = myEkskul();
+  if (!list.some(e => e.id === state.ui.ek)) state.ui.ek = list[0]?.id || '';
+  return byId('ekskul', state.ui.ek);
+}
+const ekPicker = () => `<select class="form-select w-auto" data-ui="ek" aria-label="Pilih ekstrakurikuler">${opts(myEkskul().map(e => [e.id, e.name]), state.ui.ek)}</select>`;
+const noEk = (el, title) => { el.innerHTML = head(title) + `<div class="card">${emptyState('Belum ada ekstrakurikuler', isAdmin() ? 'Tambahkan ekstrakurikuler terlebih dahulu.' : 'Hubungi admin agar akun Anda ditetapkan sebagai pembina.', 'trophy')}</div>`; };
+
+function dashGuru(el) {
+  const ek = currentEk(); if (!ek) return noEk(el, `Selamat datang, ${state.me.name}`);
+  const att = D('attendance').filter(a => a.extracurricular_id === ek.id), s = attStats(att);
+  const peserta = activeEnroll().filter(e => e.extracurricular_id === ek.id).length;
+  el.innerHTML = head(`Selamat datang, ${state.me.name}`, `${ek.name} · ${periodText()}`, ekPicker()) +
+    `<div class="row g-3 mb-3">
+      ${statCard('person-check', peserta, 'Total peserta')}${statCard('calendar-check', meetingKeys(ek.id).size, 'Total pertemuan')}
+      ${statCard('check-circle', s.H, 'Total kehadiran (H)')}${statCard('x-circle', s.I + s.S + s.A, 'Total tidak hadir')}
+      ${statCard('percent', s.pct === null ? '-' : fnum(s.pct) + '%', 'Persentase kehadiran')}
+    </div><div class="row g-3">
+      ${panel('Grafik kehadiran', '<div class="chart-box"><canvas id="cAtt"></canvas></div>')}
+      ${panel('Jadwal kegiatan', myEkskul().map(e => `<div class="border-bottom py-2"><b>${esc(e.name)}</b><div class="small"><i class="bi bi-clock me-1"></i>${esc(e.day)}, ${esc(e.time_start)}-${esc(e.time_end)} <i class="bi bi-geo-alt ms-2 me-1"></i>${esc(e.location)}</div></div>`).join(''))}
+      ${panel('Aktivitas terbaru', logList(8), '')}
+    </div>`;
+  attChart(s);
+}
+
+/* ---------- 6. DATA MASTER (ADMIN) ---------- */
+const need = (cond, msg) => cond ? null : msg;
+const del = async (title, text, fn, okMsg = 'Data dihapus') => { if (await confirmBox(title, text)) await busy(fn, okMsg); };
+/* Cek pemakaian di seluruh periode langsung ke server */
+const isUsed = async (name, field, value) => !(await getDocs(query(col(name), where(field, '==', value), limit(1)))).empty;
+const actEditDel = kind => r => iconBtn('edit-' + kind, r.id, 'pencil', 'Ubah') + iconBtn('del-' + kind, r.id, 'trash', 'Hapus', 'btn-outline-danger');
+const listPage = (el, title, sub, actions, cfg) => { el.innerHTML = head(title, sub, actions) + '<div id="tbl"></div>'; table($('#tbl'), cfg); };
+
+/* Tahun pelajaran & semester */
+PAGES.tahun = { label: 'Tahun Pelajaran', icon: 'calendar3', roles: ['admin'], render(el) {
+  const act = state.settings;
+  listPage(el, 'Tahun Pelajaran', 'Hanya satu tahun pelajaran dan satu semester yang aktif.', btn('add-tahun', 'Tambah', 'plus-lg'), {
+    key: 'tahun', rows: sortBy(D('years'), y => y.year_name).reverse(), empty: ['Belum ada tahun pelajaran', 'Tambahkan, lalu aktifkan salah satu semester.'],
+    cols: [{ t: 'Tahun pelajaran', v: r => r.year_name },
+      ...['Ganjil', 'Genap'].map(n => ({ t: 'Semester ' + n, v: r => act.active_semester_id === `${r.id}_${n}` ? 'aktif' : 'nonaktif', h: r => act.active_semester_id === `${r.id}_${n}` ? '<span class="chip ok">Aktif</span>' : `<button class="btn btn-sm btn-outline-primary" data-act="activate" data-id="${r.id}" data-sem="${n}">Aktifkan</button>` }))],
+    actions: actEditDel('tahun')
+  });
+} };
+function yearForm(y) {
+  openForm({ title: y ? 'Ubah tahun pelajaran' : 'Tambah tahun pelajaran', fields: [{ n: 'year_name', l: 'Tahun pelajaran', value: y?.year_name, req: true, col: 12, placeholder: '2026/2027', pattern: '\\d{4}/\\d{4}', help: 'Format: 2026/2027. Semester Ganjil dan Genap dibuat otomatis.' }],
+    async onSubmit(v) {
+      const [a, b] = v.year_name.split('/').map(Number);
+      if (b !== a + 1) return 'Tahun kedua harus satu tahun setelah tahun pertama.';
+      if (D('years').some(x => x.id !== y?.id && x.year_name === v.year_name)) return 'Tahun pelajaran sudah ada.';
+      const id = y?.id || `${a}-${b}`;
+      await writeMany([{ col: 'years', id, isNew: !y, data: { year_name: v.year_name, ...(y ? {} : { is_active: false }) } },
+        ...(y ? [] : ['Ganjil', 'Genap'].map(n => ({ col: 'semesters', id: `${id}_${n}`, isNew: true, data: { name: n, academic_year_id: id, is_active: false } })))]);
+      toast('Tahun pelajaran disimpan');
+    } });
+}
+ACTIONS['add-tahun'] = () => yearForm();
+ACTIONS['edit-tahun'] = el => yearForm(byId('years', el.dataset.id));
+ACTIONS['del-tahun'] = el => {
+  const id = el.dataset.id;
+  del('Hapus tahun pelajaran?', nameOf.year(id), async () => {
+    if (state.settings.active_year_id === id) throw new Error('Tahun pelajaran aktif tidak dapat dihapus.');
+    for (const c of ['classes', 'students', 'enrollments', 'attendance', 'journals', 'grades'])
+      if (await isUsed(c, 'academic_year_id', id)) throw new Error('Tahun pelajaran sudah digunakan sehingga tidak dapat dihapus.');
+    await writeMany([{ col: 'years', id, del: true }, ...['Ganjil', 'Genap'].map(n => ({ col: 'semesters', id: `${id}_${n}`, del: true }))]);
+  });
+};
+ACTIONS.activate = async el => {
+  const yearId = el.dataset.id, semId = `${yearId}_${el.dataset.sem}`;
+  if (!await confirmBox('Aktifkan semester ini?', `${nameOf.year(yearId)} - ${el.dataset.sem}`, 'Aktifkan')) return;
+  await busy(async () => {
+    const b = writeBatch(db);
+    D('years').forEach(y => b.update(docRef('years', y.id), { is_active: y.id === yearId, ...meta() }));
+    D('semesters').forEach(s => b.update(docRef('semesters', s.id), { is_active: s.id === semId, ...meta() }));
+    b.set(doc(db, 'settings', 'active'), { active_year_id: yearId, active_semester_id: semId, ...meta() }, { merge: true });
+    await b.commit(); await log(`Mengaktifkan ${nameOf.year(yearId)} semester ${el.dataset.sem}`);
+  }, 'Semester aktif diperbarui');
+};
+
+/* Ekstrakurikuler */
+const teachers = () => sortBy(D('users').filter(u => u.role === 'guru'), u => u.name);
+const countPeserta = ekId => activeEnroll().filter(e => e.extracurricular_id === ekId).length;
+PAGES.ekskul = { label: 'Ekstrakurikuler', icon: 'trophy', roles: ['admin'], render(el) {
+  listPage(el, 'Ekstrakurikuler', '', btn('add-ekskul', 'Tambah', 'plus-lg'), {
+    key: 'ekskul', rows: sortBy(D('ekskul'), e => e.name), empty: ['Belum ada ekstrakurikuler', 'Contoh: Pramuka, PMR, Paskibra, Coding.'],
+    cols: [{ t: 'Nama', v: r => r.name, h: r => `<b>${esc(r.name)}</b><div class="small opacity-75">${esc(r.description)}</div>` },
+      { t: 'Pembina', v: r => r.teacher_name || '-' }, { t: 'Jadwal', v: r => `${r.day} ${r.time_start}-${r.time_end}` }, { t: 'Tempat', v: r => r.location },
+      { t: 'Peserta/Kuota', v: r => `${countPeserta(r.id)}/${r.quota}` }, { t: 'Status', v: r => r.status, h: r => chipStatus(r.status) }],
+    filters: [{ id: 's', label: 'status', options: [['aktif', 'Aktif'], ['nonaktif', 'Nonaktif']], get: r => r.status }],
+    actions: actEditDel('ekskul')
+  });
+} };
+function ekskulForm(e = {}) {
+  openForm({ title: e.id ? 'Ubah ekstrakurikuler' : 'Tambah ekstrakurikuler', fields: [
+    { n: 'name', l: 'Nama ekstrakurikuler', value: e.name, req: true, maxlength: 80 },
+    { n: 'teacher_id', l: 'Guru pembina', type: 'select', all: 'Belum ditentukan', options: teachers().map(t => [t.uid, t.name]), value: e.teacher_id },
+    { n: 'description', l: 'Deskripsi', type: 'textarea', value: e.description, col: 12, maxlength: 500 },
+    { n: 'day', l: 'Hari kegiatan', type: 'select', options: DAYS.map(d => [d, d]), value: e.day || 'Jumat', req: true },
+    { n: 'location', l: 'Tempat', value: e.location, req: true },
+    { n: 'time_start', l: 'Mulai', type: 'time', value: e.time_start || '14:00', req: true, col: 3 },
+    { n: 'time_end', l: 'Selesai', type: 'time', value: e.time_end || '16:00', req: true, col: 3 },
+    { n: 'quota', l: 'Kuota peserta', type: 'number', min: 1, max: 2000, value: e.quota || 40, req: true, col: 3 },
+    { n: 'status', l: 'Status', type: 'select', options: [['aktif', 'Aktif'], ['nonaktif', 'Nonaktif']], value: e.status || 'aktif', col: 3 }],
+    async onSubmit(v) {
+      if (v.time_end <= v.time_start) return 'Jam selesai harus setelah jam mulai.';
+      if (D('ekskul').some(x => x.id !== e.id && x.name.toLowerCase() === v.name.toLowerCase())) return 'Nama ekstrakurikuler sudah ada.';
+      const t = teachers().find(t => t.uid === v.teacher_id);
+      await save('ekskul', e.id, { ...v, quota: +v.quota, teacher_name: t?.name || '', schedule: `${v.day}, ${v.time_start}-${v.time_end}` }, !e.id);
+      await log(`${e.id ? 'Memperbarui' : 'Menambah'} ekstrakurikuler ${v.name}`); toast('Ekstrakurikuler disimpan');
+    } });
+}
+ACTIONS['add-ekskul'] = () => ekskulForm();
+ACTIONS['edit-ekskul'] = el => ekskulForm(byId('ekskul', el.dataset.id));
+ACTIONS['del-ekskul'] = el => {
+  const e = byId('ekskul', el.dataset.id);
+  del('Hapus ekstrakurikuler?', e.name, async () => {
+    for (const c of ['enrollments', 'attendance', 'journals', 'grades'])
+      if (await isUsed(c, 'extracurricular_id', e.id)) throw new Error('Sudah ada data peserta/kegiatan. Ubah statusnya menjadi nonaktif.');
+    await remove('ekskul', e.id); await log(`Menghapus ekstrakurikuler ${e.name}`);
+  });
+};
+
+/* Guru ekstrakurikuler (akun Firebase Authentication) */
+async function callFunction(name, data) {
+  const { getFunctions, httpsCallable } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js");
+  return (await httpsCallable(getFunctions(app, CONFIG.functionsRegion), name)(data)).data;
+}
+/* Buat akun lewat instance kedua agar sesi admin tidak berganti */
+async function createAuthUser(email, password) {
+  const second = initializeApp(firebaseConfig, 'pembuat-akun-' + Date.now()), a2 = getAuth(second);
+  try {
+    try { return (await createUserWithEmailAndPassword(a2, email, password)).user.uid; }
+    catch (e) {
+      if (e.code !== 'auth/email-already-in-use') throw e;
+      // akun lama (profil pernah dihapus): pulihkan hanya bila password cocok
+      try { return (await signInWithEmailAndPassword(a2, email, password)).user.uid; }
+      catch { throw new Error('Email sudah terdaftar. Gunakan password lamanya, atau hapus akun tersebut di Firebase Console > Authentication.'); }
+    }
+  } finally { try { await signOut(a2); } catch { /* abaikan */ } await deleteApp(second); }
+}
+PAGES.guru = { label: 'Guru Ekstrakurikuler', icon: 'person-badge', roles: ['admin'], render(el) {
+  const ampu = u => D('ekskul').filter(e => e.teacher_id === u.uid).map(e => e.name).join(', ') || '-';
+  listPage(el, 'Guru Ekstrakurikuler', 'Password dikelola Firebase Authentication dan tidak pernah ditampilkan.', btn('add-guru', 'Tambah akun guru', 'person-plus'), {
+    key: 'guru', rows: teachers(), empty: ['Belum ada akun guru', 'Buat akun agar guru pembina dapat masuk.'],
+    cols: [{ t: 'Nama', v: r => r.name }, { t: 'Username', v: r => r.username }, { t: 'NIK', v: r => r.nik || '-' }, { t: 'Email', v: r => r.email }, { t: 'No. HP', v: r => r.phone || '-' }, { t: 'Diampu', v: ampu }, { t: 'Status', v: r => r.status, h: r => chipStatus(r.status) }],
+    actions: r => iconBtn('edit-guru', r.id, 'pencil', 'Ubah') + iconBtn('reset-guru', r.id, 'key', 'Reset password') + iconBtn('toggle-guru', r.id, r.status === 'aktif' ? 'pause-circle' : 'play-circle', r.status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan') + iconBtn('del-guru', r.id, 'trash', 'Hapus', 'btn-outline-danger')
+  });
+} };
+function guruForm(u = null) {
+  openForm({ title: u ? 'Ubah data guru' : 'Tambah akun guru', fields: [
+    { n: 'name', l: 'Nama lengkap', value: u?.name, req: true, col: 12, maxlength: 100 },
+    { n: 'username', l: 'Username', value: u?.username, req: true, pattern: '[a-z0-9._]{3,30}', readonly: !!u, help: '3-30 karakter: huruf kecil, angka, titik, garis bawah.' },
+    { n: 'email', l: 'Email', type: 'email', value: u?.email, req: true, readonly: !!u, help: u ? '' : 'Gunakan email asli agar reset password dapat diterima.' },
+    ...(u ? [] : [{ n: 'password', l: 'Password awal', type: 'password', req: true, help: 'Minimal 8 karakter.' }]),
+    { n: 'nik', l: 'NIK', value: u?.nik, pattern: '\\d{16}', help: '16 digit angka.' },
+    { n: 'phone', l: 'Nomor HP', value: u?.phone, pattern: '[0-9+ \\-]{8,18}' },
+    { n: 'ek', l: 'Ekstrakurikuler yang diampu', type: 'checks', col: 12, options: sortBy(D('ekskul'), e => e.name).map(e => [e.id, e.name + (e.teacher_id && e.teacher_id !== u?.uid ? ` (kini: ${e.teacher_name})` : '')]), value: D('ekskul').filter(e => u && e.teacher_id === u.uid).map(e => e.id) },
+    { n: 'status', l: 'Status akun', type: 'select', options: [['aktif', 'Aktif'], ['nonaktif', 'Nonaktif']], value: u?.status || 'aktif' }],
+    async onSubmit(v) {
+      let uid = u?.uid;
+      if (!u) {
+        if (v.password.length < 8) return 'Password minimal 8 karakter.';
+        if ((await getDoc(doc(db, 'usernames', v.username))).exists()) return 'Username sudah dipakai.';
+        uid = await createAuthUser(v.email, v.password);
+        const existing = await getDoc(docRef('users', uid));
+        if (existing.exists()) return 'Email ini sudah menjadi pengguna SPEKTRA.';
+      }
+      const b = writeBatch(db);
+      b.set(docRef('users', uid), { uid, id: uid, username: v.username, name: v.name, nik: v.nik, phone: v.phone, email: v.email, role: 'guru', status: v.status, ...meta(!u) }, { merge: true });
+      b.set(doc(db, 'usernames', v.username), { uid, email: v.email });
+      D('ekskul').forEach(e => {
+        const pick = (v.ek || []).includes(e.id);
+        if (pick) b.update(docRef('ekskul', e.id), { teacher_id: uid, teacher_name: v.name, ...meta() });
+        else if (e.teacher_id === uid) b.update(docRef('ekskul', e.id), { teacher_id: '', teacher_name: '', ...meta() });
+      });
+      await b.commit(); await log(`${u ? 'Memperbarui' : 'Membuat'} akun guru ${v.name}`); toast('Data guru disimpan');
+    } });
+}
+ACTIONS['add-guru'] = () => guruForm();
+ACTIONS['edit-guru'] = el => guruForm(byId('users', el.dataset.id));
+ACTIONS['reset-guru'] = async el => {
+  const u = byId('users', el.dataset.id);
+  if (CONFIG.useFunctions) return openForm({ title: `Reset password ${u.name}`, fields: [{ n: 'password', l: 'Password baru', type: 'password', req: true, col: 12, help: 'Minimal 8 karakter.' }],
+    async onSubmit(v) { if (v.password.length < 8) return 'Password minimal 8 karakter.'; await callFunction('setUserPassword', { uid: u.uid, password: v.password }); toast('Password diganti'); } });
+  if (await confirmBox('Kirim tautan reset password?', `Tautan dikirim ke ${u.email}`, 'Kirim')) await busy(() => sendPasswordResetEmail(auth, u.email), 'Tautan reset dikirim');
+};
+ACTIONS['toggle-guru'] = async el => {
+  const u = byId('users', el.dataset.id), status = u.status === 'aktif' ? 'nonaktif' : 'aktif';
+  if (await confirmBox(`${status === 'aktif' ? 'Aktifkan' : 'Nonaktifkan'} akun?`, u.name, 'Ya')) await busy(async () => { await save('users', u.id, { status }); await log(`Mengubah status akun ${u.name} menjadi ${status}`); }, 'Status diperbarui');
+};
+ACTIONS['del-guru'] = el => {
+  const u = byId('users', el.dataset.id);
+  del('Hapus akun guru?', `${u.name} tidak akan bisa mengakses data lagi.`, async () => {
+    const b = writeBatch(db);
+    D('ekskul').filter(e => e.teacher_id === u.uid).forEach(e => b.update(docRef('ekskul', e.id), { teacher_id: '', teacher_name: '', ...meta() }));
+    if (u.username) b.delete(doc(db, 'usernames', u.username));
+    b.delete(docRef('users', u.id)); await b.commit();
+    if (CONFIG.useFunctions) await callFunction('deleteAuthUser', { uid: u.uid });
+    await log(`Menghapus akun guru ${u.name}`);
+  });
+};
+
+/* Kelas */
+const yearOptions = () => sortBy(D('years'), y => y.year_name).reverse().map(y => [y.id, y.year_name]);
+PAGES.kelas = { label: 'Kelas', icon: 'door-open', roles: ['admin'], render(el) {
+  listPage(el, 'Kelas', '', btn('add-kelas', 'Tambah', 'plus-lg'), {
+    key: 'kelas', rows: sortBy(D('classes'), c => c.grade.length + c.class_name), empty: ['Belum ada kelas', 'Contoh: VII A, VIII B, IX A.'],
+    cols: [{ t: 'Nama kelas', v: r => r.class_name }, { t: 'Tingkat', v: r => r.grade }, { t: 'Tahun pelajaran', v: r => nameOf.year(r.academic_year_id) }, { t: 'Jumlah siswa', v: r => D('students').filter(s => s.class_id === r.id).length }, { t: 'Status', v: r => r.status, h: r => chipStatus(r.status) }],
+    filters: [{ id: 'y', label: 'tahun', options: yearOptions(), get: r => r.academic_year_id }, { id: 'g', label: 'tingkat', options: ['VII', 'VIII', 'IX'].map(g => [g, g]), get: r => r.grade }],
+    actions: actEditDel('kelas')
+  });
+} };
+function kelasForm(c = {}) {
+  if (!D('years').length) return toast('Buat tahun pelajaran terlebih dahulu', 'warning');
+  openForm({ title: c.id ? 'Ubah kelas' : 'Tambah kelas', fields: [
+    { n: 'class_name', l: 'Nama kelas', value: c.class_name, req: true, maxlength: 20, placeholder: 'VII A' },
+    { n: 'grade', l: 'Tingkat', type: 'select', options: ['VII', 'VIII', 'IX'].map(g => [g, g]), value: c.grade || 'VII' },
+    { n: 'academic_year_id', l: 'Tahun pelajaran', type: 'select', options: yearOptions(), value: c.academic_year_id || state.period.yearId },
+    { n: 'status', l: 'Status', type: 'select', options: [['aktif', 'Aktif'], ['nonaktif', 'Nonaktif']], value: c.status || 'aktif' }],
+    async onSubmit(v) {
+      if (D('classes').some(x => x.id !== c.id && x.academic_year_id === v.academic_year_id && x.class_name.toLowerCase() === v.class_name.toLowerCase())) return 'Kelas sudah ada pada tahun tersebut.';
+      await save('classes', c.id, v, !c.id); toast('Kelas disimpan');
+    } });
+}
+ACTIONS['add-kelas'] = () => kelasForm();
+ACTIONS['edit-kelas'] = el => kelasForm(byId('classes', el.dataset.id));
+ACTIONS['del-kelas'] = el => {
+  const c = byId('classes', el.dataset.id);
+  del('Hapus kelas?', c.class_name, async () => {
+    if (D('students').some(s => s.class_id === c.id)) throw new Error('Masih ada siswa di kelas ini.');
+    await remove('classes', c.id);
+  });
+};
+
+/* Siswa */
+const classOptions = yearId => sortBy(D('classes').filter(c => !yearId || c.academic_year_id === yearId), c => c.grade.length + c.class_name).map(c => [c.id, c.class_name]);
+const GENDER = [['L', 'Laki-laki'], ['P', 'Perempuan']];
+PAGES.siswa = { label: 'Data Siswa', icon: 'people', roles: ['admin'], render(el) {
+  listPage(el, 'Data Siswa', '', btn('add-siswa', 'Tambah', 'plus-lg') + btn('import-siswa', 'Impor', 'upload', 'btn-outline-primary') + btn('xls-siswa', 'Excel', 'file-earmark-excel', 'btn-outline-success') + btn('pdf-siswa', 'PDF', 'file-earmark-pdf', 'btn-outline-danger'), {
+    key: 'siswa', rows: sortBy(D('students'), s => s.name), empty: ['Belum ada siswa', 'Tambah manual atau impor dari Excel.'],
+    cols: [{ t: 'NIS', v: r => r.nis }, { t: 'NISN', v: r => r.nisn || '-' }, { t: 'Nama', v: r => r.name }, { t: 'L/P', v: r => r.gender }, { t: 'Kelas', v: r => nameOf.cls(r.class_id) }, { t: 'Tahun', v: r => nameOf.year(r.academic_year_id) }, { t: 'Status', v: r => r.status, h: r => chipStatus(r.status) }],
+    filters: [{ id: 'k', label: 'kelas', options: classOptions(), get: r => r.class_id }, { id: 'g', label: 'jenis kelamin', options: GENDER, get: r => r.gender }],
+    actions: r => iconBtn('profile', r.id, 'eye', 'Profil & riwayat') + actEditDel('siswa')(r)
+  });
+} };
+function siswaForm(s = {}) {
+  if (!D('classes').length) return toast('Tambahkan kelas terlebih dahulu', 'warning');
+  openForm({ title: s.id ? 'Ubah siswa' : 'Tambah siswa', fields: [
+    { n: 'nis', l: 'NIS', value: s.nis, req: true, pattern: '[0-9A-Za-z.\\-]{2,20}' },
+    { n: 'nisn', l: 'NISN', value: s.nisn, pattern: '\\d{10}', help: '10 digit angka.' },
+    { n: 'name', l: 'Nama lengkap', value: s.name, req: true, col: 12, maxlength: 100 },
+    { n: 'gender', l: 'Jenis kelamin', type: 'select', options: GENDER, value: s.gender || 'L' },
+    { n: 'class_id', l: 'Kelas', type: 'select', req: true, all: 'Pilih kelas', options: D('classes').map(c => [c.id, `${c.class_name} (${nameOf.year(c.academic_year_id)})`]).sort((a, b) => byText(a[1], b[1])), value: s.class_id },
+    { n: 'status', l: 'Status siswa', type: 'select', options: ['aktif', 'lulus', 'pindah', 'nonaktif'].map(x => [x, x]), value: s.status || 'aktif' }],
+    async onSubmit(v) {
+      if (D('students').some(x => x.id !== s.id && x.nis === v.nis)) return 'NIS sudah dipakai siswa lain.';
+      await save('students', s.id || newId('students'), { ...v, academic_year_id: byId('classes', v.class_id).academic_year_id }, !s.id);
+      toast('Data siswa disimpan');
+    } });
+}
+ACTIONS['add-siswa'] = () => siswaForm();
+ACTIONS['edit-siswa'] = el => siswaForm(byId('students', el.dataset.id));
+ACTIONS['del-siswa'] = el => {
+  const s = byId('students', el.dataset.id);
+  del('Hapus siswa?', s.name, async () => {
+    for (const c of ['enrollments', 'attendance', 'grades'])
+      if (await isUsed(c, 'student_id', s.id)) throw new Error('Siswa memiliki riwayat kegiatan. Ubah statusnya menjadi nonaktif.');
+    await remove('students', s.id);
+  });
+};
+ACTIONS['import-siswa'] = () => {
+  if (!D('classes').length) return toast('Tambahkan kelas terlebih dahulu', 'warning');
+  openForm({ title: 'Impor siswa dari Excel', ok: 'Impor', fields: [
+    { n: 'year', l: 'Tahun pelajaran', type: 'select', options: yearOptions(), value: state.period.yearId, col: 12 },
+    { n: 'file', l: 'File .xlsx / .xls / .csv', type: 'file', accept: '.xlsx,.xls,.csv', req: false, col: 12, help: 'Kolom: NIS, NISN, Nama, JK (L/P), Kelas. NIS yang sudah ada akan diperbarui.' }],
+    after: body => body.insertAdjacentHTML('beforeend', `<button type="button" class="btn btn-link px-0" data-act="template-siswa"><i class="bi bi-download me-1"></i>Unduh format contoh</button>`),
+    async onSubmit(v) {
+      const file = v.file?.[0]; if (!file) return 'Pilih file terlebih dahulu.';
+      if (file.size > 5e6) return 'Ukuran file maksimal 5 MB.';
+      const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '', raw: false });
+      const classes = new Map(D('classes').filter(c => c.academic_year_id === v.year).map(c => [c.class_name.replace(/\s/g, '').toLowerCase(), c.id]));
+      const ops = [], errors = [], seen = new Set();
+      rows.forEach((r, i) => {
+        const g = Object.fromEntries(Object.entries(r).map(([k, val]) => [k.trim().toLowerCase(), String(val).trim()]));
+        const nis = g.nis, name = g.nama || g['nama lengkap'], gender = (g.jk || g['jenis kelamin'] || '')[0]?.toUpperCase(), classId = classes.get((g.kelas || '').replace(/\s/g, '').toLowerCase());
+        const why = !nis || !/^[0-9A-Za-z.\-]{2,20}$/.test(nis) ? 'NIS tidak valid' : seen.has(nis) ? 'NIS ganda di file' : !name ? 'nama kosong' : !['L', 'P'].includes(gender) ? 'JK harus L/P' : !classId ? `kelas "${g.kelas}" tidak ditemukan` : g.nisn && !/^\d{10}$/.test(g.nisn) ? 'NISN harus 10 digit' : '';
+        if (why) return errors.push(`Baris ${i + 2}: ${why}`);
+        seen.add(nis);
+        const old = D('students').find(s => s.nis === nis);
+        ops.push({ col: 'students', id: old?.id || newId('students'), isNew: !old, data: { nis, nisn: g.nisn || '', name, gender, class_id: classId, academic_year_id: v.year, status: old?.status || 'aktif' } });
+      });
+      if (!ops.length) return errors.slice(0, 5).join('; ') || 'File tidak berisi data.';
+      await writeMany(ops); await log(`Mengimpor ${ops.length} data siswa`);
+      Swal.fire({ icon: errors.length ? 'warning' : 'success', title: `${ops.length} siswa diimpor`, html: errors.length ? `<div class="text-start small">${errors.length} baris dilewati:<br>${errors.slice(0, 10).map(esc).join('<br>')}</div>` : '', confirmButtonColor: '#CA2851' });
+    } });
+};
+
+/* ---------- 7. KEGIATAN (ADMIN & GURU) ---------- */
+const enrollId = (sid, ek, sem) => `${sid}_${ek}_${sem}`;
+const rosterOf = ekId => sortBy(activeEnroll().filter(e => e.extracurricular_id === ekId), e => nameOf.cls(e.class_id) + nameOf.student(e.student_id));
+const semesterWritable = () => {
+  if (!state.period.semId) { toast('Belum ada semester aktif', 'warning'); return false; }
+  if (!canWritePeriod()) { toast('Guru hanya dapat mengubah data semester aktif', 'warning'); return false; }
+  return true;
+};
+/* Halaman kegiatan selalu terikat pada satu ekstrakurikuler */
+function activityHead(el, title, actions = '') {
+  const ek = currentEk(); if (!ek) { noEk(el, title); return null; }
+  el.innerHTML = head(title, `${ek.name} · ${periodText()}`, ekPicker() + actions) + (canWritePeriod() ? '' : '<div class="alert alert-info py-2">Periode ini hanya dapat dibaca.</div>') + '<div id="body"></div>';
+  return ek;
+}
+
+/* Peserta */
+PAGES.peserta = { label: 'Peserta', icon: 'person-check', roles: ['admin', 'guru'], render(el) {
+  const ek = activityHead(el, 'Peserta Ekstrakurikuler', canWritePeriod() ? btn('add-peserta', 'Tambah peserta', 'person-plus') + (isAdmin() ? btn('copy-peserta', 'Salin semester lain', 'copy', 'btn-outline-primary') : '') : '');
+  if (!ek) return;
+  const rows = D('enrollments').filter(e => e.extracurricular_id === ek.id);
+  const student = e => byId('students', e.student_id);
+  $('#body').innerHTML = `<div class="d-flex flex-wrap gap-2 mb-2">${(isAdmin() ? myEkskul() : [ek]).map(x => `<span class="chip">${esc(x.name)}: ${countPeserta(x.id)}/${x.quota}</span>`).join('')}</div><div id="tbl"></div>`;
+  table($('#tbl'), { key: 'peserta', rows: sortBy(rows, e => nameOf.cls(e.class_id) + nameOf.student(e.student_id)), empty: ['Belum ada peserta', 'Tambahkan siswa dari master data.'],
+    cols: [{ t: 'Nama siswa', v: e => nameOf.student(e.student_id) }, { t: 'L/P', v: e => student(e)?.gender || '-' }, { t: 'Kelas', v: e => nameOf.cls(e.class_id) }, { t: 'Status', v: e => e.status, h: e => chipStatus(e.status) }],
+    filters: [{ id: 'k', label: 'kelas', options: classOptions(state.period.yearId), get: e => e.class_id }, { id: 'g', label: 'jenis kelamin', options: GENDER, get: e => student(e)?.gender }, { id: 's', label: 'status', options: ['aktif', 'keluar', 'pindah'].map(x => [x, x]), get: e => e.status }],
+    actions: e => iconBtn('profile', e.student_id, 'eye', 'Profil & riwayat') + (canWritePeriod() && e.status === 'aktif' ? (isAdmin() ? iconBtn('move-peserta', e.id, 'arrow-left-right', 'Pindahkan') : '') + iconBtn('out-peserta', e.id, 'person-dash', 'Keluarkan', 'btn-outline-danger') : '')
+  });
+} };
+/* Data keikutsertaan; riwayat disimpan pada array history */
+function enrollOp(sid, ek, status = 'aktif', note = '') {
+  const id = enrollId(sid, ek, state.period.semId), old = byId('enrollments', id), s = byId('students', sid);
+  return { col: 'enrollments', id, isNew: !old, data: {
+    student_id: sid, student_name: s?.name || old?.student_name || '', class_id: s?.class_id || old?.class_id || '', extracurricular_id: ek,
+    academic_year_id: state.period.yearId, semester_id: state.period.semId, status, registered_at: old?.registered_at || today(),
+    history: [...(old?.history || []), { date: today(), status, note, by: state.me.name }].slice(-30) } };
+}
+const quotaLeft = ek => ek.quota - countPeserta(ek.id);
+ACTIONS['add-peserta'] = () => {
+  if (!semesterWritable()) return;
+  const ek = currentEk(), taken = new Set(rosterOf(ek.id).map(e => e.student_id));
+  const cand = sortBy(D('students').filter(s => s.status === 'aktif' && s.academic_year_id === state.period.yearId && !taken.has(s.id)), s => nameOf.cls(s.class_id) + s.name);
+  openModal({ title: `Tambah peserta ${ek.name}`, ok: 'Tambahkan', html: cand.length ? `<div class="alert alert-light border py-2">Sisa kuota: <b>${quotaLeft(ek)}</b></div>
+    <div class="row g-2 mb-2"><div class="col-7"><input type="search" class="form-control" id="pickQ" placeholder="Cari nama/NIS"></div><div class="col-5"><select class="form-select" id="pickK" aria-label="Kelas">${opts(classOptions(state.period.yearId), '', 'Semua kelas')}</select></div></div>
+    <div style="max-height:45vh;overflow:auto">${cand.map(s => `<label class="form-check border-bottom py-1" data-k="${s.class_id}" data-t="${esc((s.name + ' ' + s.nis).toLowerCase())}"><input class="form-check-input" type="checkbox" name="sid" value="${s.id}"> <span>${esc(s.name)} <span class="chip">${esc(nameOf.cls(s.class_id))}</span></span></label>`).join('')}</div>`
+    : emptyState('Tidak ada siswa yang bisa ditambahkan', 'Semua sudah terdaftar, atau admin belum memasukkan data siswa tahun ini.'),
+    after: body => { const f = () => { const q = $('#pickQ').value.toLowerCase(), k = $('#pickK').value; $$('[data-t]', body).forEach(l => l.hidden = !(l.dataset.t.includes(q) && (!k || l.dataset.k === k))); }; if (cand.length) { $('#pickQ').oninput = f; $('#pickK').onchange = f; } },
+    onSubmit: cand.length ? async v => {
+      const ids = v.sid || [];
+      if (!ids.length) return 'Pilih minimal satu siswa.';
+      if (ids.length > quotaLeft(ek)) return `Melebihi kuota. Sisa ${Math.max(0, quotaLeft(ek))} tempat.`;
+      await writeMany(ids.map(sid => enrollOp(sid, ek.id, 'aktif', 'Didaftarkan')));
+      await log(`Menambahkan ${ids.length} peserta ke ${ek.name}`, ek.id); toast('Peserta ditambahkan');
+    } : null });
+};
+ACTIONS['out-peserta'] = async el => {
+  if (!semesterWritable()) return;
+  const e = byId('enrollments', el.dataset.id), ek = byId('ekskul', e.extracurricular_id);
+  const r = await Swal.fire({ title: 'Keluarkan peserta?', text: nameOf.student(e.student_id), input: 'text', inputPlaceholder: 'Alasan (opsional)', showCancelButton: true, confirmButtonText: 'Keluarkan', cancelButtonText: 'Batal', confirmButtonColor: '#CA2851' });
+  if (r.isConfirmed) await busy(async () => { await writeMany([enrollOp(e.student_id, ek.id, 'keluar', r.value)]); await log(`Mengeluarkan ${nameOf.student(e.student_id)} dari ${ek.name}`, ek.id); }, 'Peserta dikeluarkan');
+};
+ACTIONS['move-peserta'] = el => {
+  const e = byId('enrollments', el.dataset.id), from = byId('ekskul', e.extracurricular_id);
+  openForm({ title: `Pindahkan ${nameOf.student(e.student_id)}`, ok: 'Pindahkan', fields: [{ n: 'to', l: 'Ekstrakurikuler tujuan', type: 'select', col: 12, req: true, all: 'Pilih tujuan', options: myEkskul().filter(x => x.id !== from.id && x.status === 'aktif').map(x => [x.id, `${x.name} (sisa ${quotaLeft(x)})`]) }],
+    async onSubmit(v) {
+      const to = byId('ekskul', v.to);
+      if (rosterOf(to.id).some(x => x.student_id === e.student_id)) return 'Siswa sudah terdaftar di ekstrakurikuler tujuan.';
+      if (quotaLeft(to) < 1) return 'Kuota tujuan sudah penuh.';
+      await writeMany([enrollOp(e.student_id, from.id, 'pindah', `Pindah ke ${to.name}`), enrollOp(e.student_id, to.id, 'aktif', `Pindahan dari ${from.name}`)]);
+      await log(`Memindahkan ${nameOf.student(e.student_id)} dari ${from.name} ke ${to.name}`, to.id); toast('Peserta dipindahkan');
+    } });
+};
+ACTIONS['copy-peserta'] = () => {
+  const ek = currentEk();
+  openForm({ title: `Salin peserta ${ek.name}`, ok: 'Salin', fields: [{ n: 'sem', l: 'Dari periode', type: 'select', col: 12, req: true, all: 'Pilih periode', options: D('semesters').filter(s => s.id !== state.period.semId).map(s => [s.id, `${nameOf.year(s.academic_year_id)} - ${s.name}`]), help: 'Hanya peserta berstatus aktif dan siswa yang masih aktif.' }],
+    async onSubmit(v) {
+      const snap = await getDocs(query(col('enrollments'), where('extracurricular_id', '==', ek.id), where('semester_id', '==', v.sem)));
+      const taken = new Set(rosterOf(ek.id).map(e => e.student_id));
+      const ids = snap.docs.map(d => d.data()).filter(e => e.status === 'aktif' && !taken.has(e.student_id) && byId('students', e.student_id)?.status === 'aktif').map(e => e.student_id);
+      if (!ids.length) return 'Tidak ada peserta yang bisa disalin.';
+      if (ids.length > quotaLeft(ek)) return `Melebihi kuota (${ids.length} siswa, sisa ${quotaLeft(ek)}).`;
+      await writeMany(ids.map(id => enrollOp(id, ek.id, 'aktif', 'Disalin dari semester sebelumnya'))); toast(`${ids.length} peserta disalin`);
+    } });
+};
+/* Profil siswa + riwayat keikutsertaan */
+ACTIONS.profile = async el => {
+  const sid = el.dataset.id, s = byId('students', sid); if (!s) return toast('Data siswa tidak ditemukan', 'warning');
+  await busy(async () => {
+    const filters = isAdmin() ? [[where('student_id', '==', sid)]] : myEkskul().map(e => [where('extracurricular_id', '==', e.id), where('student_id', '==', sid)]);
+    const hist = (await Promise.all(filters.map(f => getDocs(query(col('enrollments'), ...f))))).flatMap(x => x.docs.map(d => d.data()));
+    openModal({ title: 'Profil siswa', html: `<dl class="row mb-3">${[['Nama', s.name], ['NIS', s.nis], ['NISN', s.nisn || '-'], ['Jenis kelamin', s.gender === 'L' ? 'Laki-laki' : 'Perempuan'], ['Kelas', nameOf.cls(s.class_id)], ['Status', s.status]].map(([k, v]) => `<dt class="col-4">${k}</dt><dd class="col-8">${esc(v)}</dd>`).join('')}</dl>
+      <h3 class="h6">Riwayat keikutsertaan</h3>${sortBy(hist, h => h.semester_id).reverse().map(h => `<div class="border-bottom py-2"><b>${esc(nameOf.ek(h.extracurricular_id))}</b> ${chipStatus(h.status)}<div class="small">${esc(nameOf.year(h.academic_year_id))} - ${esc(nameOf.sem(h.semester_id))}</div>${(h.history || []).map(x => `<div class="small opacity-75">${fdate(x.date)}: ${esc(x.status)}${x.note ? ' - ' + esc(x.note) : ''} (${esc(x.by)})</div>`).join('')}</div>`).join('') || emptyState('Belum ada riwayat')}` });
+  });
+};
+
+/* Absensi */
+const attId = (ek, date, session, sid) => `${ek}_${date}_${session}_${sid}`;
+const editDays = () => Number(state.settings.edit_days ?? 7);
+const editable = rec => isAdmin() || !rec?.createdAt || Date.now() < millis(rec.createdAt) + editDays() * 864e5;
+const meetingRecs = (ek, date, session) => D('attendance').filter(a => a.extracurricular_id === ek && a.date === date && a.session === session);
+function attDraft(ek) {
+  const { date, session } = state.ui, key = `${ek}|${date}|${session}|${state.period.semId}`;
+  if (state.ui.att.key !== key || !state.dirty) {
+    const saved = Object.fromEntries(meetingRecs(ek, date, session).map(a => [a.student_id, a]));
+    const ids = [...new Set([...rosterOf(ek).map(e => e.student_id), ...Object.keys(saved)])];
+    state.ui.att = { key, saved, rows: ids.map(sid => ({ sid, status: saved[sid]?.status || '', notes: saved[sid]?.notes || '' })) };
+    state.dirty = false;
+  }
+  return state.ui.att;
+}
+const tabs = (list, cur) => `<ul class="nav nav-pills mb-3 gap-1">${list.map(([v, l]) => `<li class="nav-item"><button type="button" class="nav-link ${cur === v ? 'active' : ''}" data-act="tab" data-id="${v}">${l}</button></li>`).join('')}</ul>`;
+ACTIONS.tab = async el => { if (await leaveOk()) { state.ui.tab = el.dataset.id; render(); } };
+/* Rekap kehadiran per siswa: H / jumlah pertemuan yang diikuti x 100% */
+function rekapSiswa(att, ids) {
+  return ids.map(sid => ({ sid, ...attStats(att.filter(a => a.student_id === sid)) }));
+}
+const pctText = p => p === null ? '-' : fnum(p) + '%';
+
+PAGES.absensi = { label: 'Absensi', icon: 'clipboard-check', roles: ['admin', 'guru'], render(el) {
+  const ek = activityHead(el, 'Absensi Siswa'); if (!ek) return;
+  const tab = ['input', 'riwayat', 'siswa', 'kelas'].includes(state.ui.tab) ? state.ui.tab : 'input';
+  const all = D('attendance').filter(a => a.extracurricular_id === ek.id);
+  $('#body').innerHTML = tabs([['input', 'Isi absensi'], ['riwayat', 'Riwayat'], ['siswa', 'Rekap siswa'], ['kelas', 'Rekap kelas & semester']], tab) + '<div id="tabBody"></div>';
+  const host = $('#tabBody');
+  if (tab === 'input') return attInput(host, ek);
+  if (tab === 'riwayat') {
+    const groups = Object.values(Object.groupBy ? Object.groupBy(all, a => `${a.date}|${a.session}`) : all.reduce((m, a) => ((m[`${a.date}|${a.session}`] ||= []).push(a), m), {}));
+    return table(host, { key: 'riwayat', rows: groups.map(g => ({ date: g[0].date, session: g[0].session, s: attStats(g), g })).sort((a, b) => byText(b.date + b.session, a.date + a.session)), empty: ['Belum ada riwayat absensi'],
+      cols: [{ t: 'Tanggal', v: r => r.date, h: r => fdate(r.date) }, { t: 'Sesi', v: r => r.session }, ...Object.entries(STATUS).map(([k, l]) => ({ t: l, v: r => r.s[k] })), { t: '% hadir', v: r => r.s.pct ?? '', h: r => pctText(r.s.pct) }],
+      actions: r => iconBtn('open-att', `${r.date}|${r.session}`, 'pencil-square', 'Buka') + (canWritePeriod() && r.g.every(editable) ? iconBtn('del-att', `${r.date}|${r.session}`, 'trash', 'Hapus', 'btn-outline-danger') : '') });
+  }
+  if (tab === 'siswa') {
+    const ids = [...new Set([...rosterOf(ek.id).map(e => e.student_id), ...all.map(a => a.student_id)])];
+    return table(host, { key: 'rekapsiswa', rows: sortBy(rekapSiswa(all, ids), r => nameOf.student(r.sid)), empty: ['Belum ada data'],
+      cols: [{ t: 'Nama', v: r => nameOf.student(r.sid) }, { t: 'Kelas', v: r => nameOf.cls(byId('students', r.sid)?.class_id) }, ...Object.entries(STATUS).map(([k, l]) => ({ t: l, v: r => r[k] })), { t: 'Pertemuan', v: r => r.meetings }, { t: '% hadir', v: r => r.pct ?? '', h: r => pctText(r.pct) }] });
+  }
+  const total = attStats(all), classOf = a => byId('students', a.student_id)?.class_id || a.class_id || '';
+  host.innerHTML = `<div class="card p-3 mb-3"><h2 class="h6">Rekap semester: ${esc(periodText())}</h2><div class="d-flex flex-wrap gap-2"><span class="chip">Pertemuan: ${total.meetings}</span>${Object.entries(STATUS).map(([k, l]) => `<span class="chip">${l}: ${total[k]}</span>`).join('')}<span class="chip ok">Kehadiran: ${pctText(total.pct)}</span></div></div><div id="tbl"></div>`;
+  table($('#tbl'), { key: 'rekapkelas', rows: [...new Set(all.map(classOf))].map(c => ({ c, ...attStats(all.filter(a => classOf(a) === c)) })), empty: ['Belum ada data'],
+    cols: [{ t: 'Kelas', v: r => nameOf.cls(r.c) }, ...Object.entries(STATUS).map(([k, l]) => ({ t: l, v: r => r[k] })), { t: '% hadir', v: r => r.pct ?? '', h: r => pctText(r.pct) }] });
+} };
+function attInput(host, ek) {
+  const d = attDraft(ek.id), saved = Object.values(d.saved), locked = !canWritePeriod() || !saved.every(editable);
+  const count = k => d.rows.filter(r => r.status === k).length;
+  host.innerHTML = `<div class="card p-3">
+    <div class="row g-2 mb-3"><div class="col-7 col-md-3"><label class="form-label" for="aDate">Tanggal kegiatan</label><input type="date" class="form-control" id="aDate" data-ui="date" value="${state.ui.date}" max="${today()}"></div>
+    <div class="col-5 col-md-2"><label class="form-label" for="aSes">Sesi</label><select class="form-select" id="aSes" data-ui="session">${opts(['1', '2', '3', '4'].map(x => [x, 'Sesi ' + x]), state.ui.session)}</select></div>
+    <div class="col-12 col-md-7 d-flex align-items-end justify-content-md-end gap-2">${locked ? '' : btn('all-present', 'Hadir semua', 'check2-all', 'btn-outline-primary')}${locked ? '' : btn('save-att', 'Simpan absensi', 'save')}</div></div>
+    ${locked && saved.length && canWritePeriod() ? `<div class="alert alert-warning py-2">Batas edit ${editDays()} hari sudah lewat. Hubungi admin bila perlu koreksi.</div>` : ''}
+    <div class="small mb-2">${saved.length ? '<span class="chip ok">Sudah tersimpan</span>' : '<span class="chip">Belum disimpan</span>'} <span id="attSum">${Object.entries(STATUS).map(([k, l]) => `${l}: <b data-c="${k}">${count(k)}</b>`).join(' · ')}</span></div>
+    ${d.rows.length ? `<table class="table rtable"><thead><tr><th>No</th><th>Nama</th><th>Kelas</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>${d.rows.map((r, i) => `<tr data-i="${i}"><td data-label="No">${i + 1}</td><td data-label="Nama">${esc(nameOf.student(r.sid))}</td><td data-label="Kelas">${esc(nameOf.cls(byId('students', r.sid)?.class_id))}</td>
+      <td data-label="Status"><div class="btn-group seg" role="group">${Object.entries(STATUS).map(([k, l]) => `<button type="button" class="btn btn-outline-secondary btn-sm st-${k} ${r.status === k ? 'on' : ''}" data-act="set-att" data-id="${k}" aria-pressed="${r.status === k}" title="${l}" ${locked ? 'disabled' : ''}>${k}</button>`).join('')}</div></td>
+      <td data-label="Keterangan"><input class="form-control form-control-sm" data-note value="${esc(r.notes)}" maxlength="200" aria-label="Keterangan" ${locked ? 'disabled' : ''}></td></tr>`).join('')}</tbody></table>` : emptyState('Belum ada peserta', 'Tambahkan peserta pada menu Peserta.')}
+  </div>`;
+  host.oninput = e => { if (e.target.dataset.note !== undefined) { d.rows[e.target.closest('tr').dataset.i].notes = e.target.value; state.dirty = true; } };
+}
+function syncAtt() {
+  const d = state.ui.att;
+  $$('tr[data-i]').forEach(tr => $$('[data-act="set-att"]', tr).forEach(b => { const on = d.rows[tr.dataset.i].status === b.dataset.id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }));
+  Object.keys(STATUS).forEach(k => { const e = $(`[data-c="${k}"]`); if (e) e.textContent = d.rows.filter(r => r.status === k).length; });
+}
+ACTIONS['set-att'] = el => { state.ui.att.rows[el.closest('tr').dataset.i].status = el.dataset.id; state.dirty = true; syncAtt(); };
+ACTIONS['all-present'] = () => { state.ui.att.rows.forEach(r => r.status = 'H'); state.dirty = true; syncAtt(); };
+ACTIONS['save-att'] = async () => {
+  if (!semesterWritable()) return;
+  const ek = currentEk(), d = state.ui.att, { date, session } = state.ui;
+  if (!date || date > today()) return toast('Tanggal tidak boleh kosong atau di masa depan', 'warning');
+  if (!d.rows.length) return toast('Belum ada peserta', 'warning');
+  if (d.rows.some(r => !r.status)) return toast('Masih ada siswa yang belum diberi status', 'warning');
+  const ok = await busy(async () => {
+    await writeMany(d.rows.map(r => {
+      const old = d.saved[r.sid];
+      return { col: 'attendance', id: attId(ek.id, date, session, r.sid), isNew: !old, data: { student_id: r.sid, class_id: old?.class_id || byId('students', r.sid)?.class_id || '', extracurricular_id: ek.id, academic_year_id: state.period.yearId, semester_id: state.period.semId, date, session, status: r.status, notes: r.notes.trim(), teacher_id: isAdmin() ? (ek.teacher_id || state.me.uid) : state.me.uid } };
+    }));
+    await log(`Menyimpan absensi ${ek.name} tanggal ${fdate(date)} sesi ${session}`, ek.id);
+    return true;
+  }, 'Absensi tersimpan');
+  if (ok) { state.dirty = false; render(); }
+};
+ACTIONS['open-att'] = el => { [state.ui.date, state.ui.session] = el.dataset.id.split('|'); state.ui.tab = 'input'; state.dirty = false; render(); };
+ACTIONS['del-att'] = el => {
+  const [date, session] = el.dataset.id.split('|'), ek = currentEk();
+  del('Hapus absensi?', `${fdate(date)} sesi ${session}`, async () => {
+    await writeMany(meetingRecs(ek.id, date, session).map(a => ({ col: 'attendance', id: a.id, del: true })));
+    await log(`Menghapus absensi ${ek.name} tanggal ${fdate(date)}`, ek.id);
+  });
+};
+
+/* Jurnal kegiatan */
+const JFIELDS = [['main_material', 'Materi pokok'], ['learning_objectives', 'Tujuan pembelajaran'], ['learning_activities', 'Kegiatan pembelajaran'], ['reflection', 'Refleksi'], ['follow_up', 'Tindak lanjut']];
+const photoCache = {};
+async function photoUrl(p) {
+  if (p.url) return safeImg(p.url);
+  if (!photoCache[p.id]) { const s = await getDoc(doc(db, 'journal_photos', p.id)); photoCache[p.id] = safeImg(s.data()?.data); }
+  return photoCache[p.id];
+}
+const loadPhotos = root => $$('img[data-ph]', root).forEach(async img => { try { img.src = await photoUrl(JSON.parse(img.dataset.ph)); } catch (e) { img.alt = 'Foto tidak dapat dimuat'; } });
+async function uploadPhoto(dataUrl, ekId, journalId) {
+  const id = newId('journals');
+  if (CONFIG.useStorage) {
+    try {
+      const path = `journals/${ekId}/${journalId}/${id}.jpg`, r = ref(storage, path);
+      await uploadString(r, dataUrl, 'data_url');
+      return { id, path, url: await getDownloadURL(r) };
+    } catch (e) { console.warn('Storage tidak tersedia, foto disimpan di Firestore', e); }
+  }
+  await setDoc(doc(db, 'journal_photos', id), { id, extracurricular_id: ekId, journal_id: journalId, data: dataUrl, ...meta(true) });
+  return { id };
+}
+async function deletePhoto(p) {
+  try { if (p.path) await deleteObject(ref(storage, p.path)); else await deleteDoc(doc(db, 'journal_photos', p.id)); }
+  catch (e) { console.warn('hapus foto', e); }
+}
+function journalFiltered(ekId) {
+  const st = state.ui;
+  return D('journals').filter(j => j.extracurricular_id === ekId && (!st.month || j.date.startsWith(st.month)) && (!st.jdate || j.date === st.jdate) &&
+    (!st.jq || JFIELDS.some(([k]) => String(j[k]).toLowerCase().includes(st.jq.toLowerCase())))).sort((a, b) => byText(b.date, a.date));
+}
+function drawJournals(ek) {
+  const all = journalFiltered(ek.id), pages = Math.max(1, Math.ceil(all.length / 5));
+  state.ui.jpage = Math.min(state.ui.jpage || 1, pages);
+  const host = $('#jList');
+  host.innerHTML = all.slice((state.ui.jpage - 1) * 5, state.ui.jpage * 5).map(j => `<article class="card journal p-3 mb-3">
+    <div class="d-flex justify-content-between gap-2 flex-wrap"><div><h2 class="h6 mb-0">${fdate(j.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h2><div class="small opacity-75">${esc(ek.name)} · ${esc(j.teacher_name)}</div></div>
+    ${canWritePeriod() ? `<div class="d-flex gap-1">${iconBtn('edit-journal', j.id, 'pencil', 'Ubah')}${iconBtn('del-journal', j.id, 'trash', 'Hapus', 'btn-outline-danger')}</div>` : ''}</div>
+    <dl class="mb-2">${JFIELDS.map(([k, l]) => `<dt>${l}</dt><dd>${esc(j[k]) || '-'}</dd>`).join('')}</dl>
+    <div class="photos">${(j.photos || []).map(p => `<img data-ph="${esc(JSON.stringify(p))}" data-act="zoom" alt="Foto kegiatan">`).join('')}</div></article>`).join('')
+    + (pages > 1 ? `<div class="d-flex justify-content-center gap-2">${btn('jpage', '', 'chevron-left', 'btn-outline-primary', `data-id="-1" ${state.ui.jpage === 1 ? 'disabled' : ''}`)}<span class="align-self-center">${state.ui.jpage}/${pages}</span>${btn('jpage', '', 'chevron-right', 'btn-outline-primary', `data-id="1" ${state.ui.jpage === pages ? 'disabled' : ''}`)}</div>` : '')
+    || `<div class="card">${emptyState('Belum ada jurnal', 'Jurnal yang cocok akan tampil di sini.', 'journal-text')}</div>`;
+  loadPhotos(host);
+}
+PAGES.jurnal = { label: 'Jurnal', icon: 'journal-text', roles: ['admin', 'guru'], render(el) {
+  const ek = activityHead(el, 'Jurnal Kegiatan', (canWritePeriod() ? btn('add-journal', 'Tulis jurnal', 'plus-lg') : '') + btn('journal-export', 'Cetak', 'printer', 'btn-outline-primary', 'data-id="print"') + btn('journal-export', 'PDF', 'file-earmark-pdf', 'btn-outline-danger', 'data-id="pdf"') + btn('journal-export', 'Excel', 'file-earmark-excel', 'btn-outline-success', 'data-id="xlsx"'));
+  if (!ek) return;
+  $('#body').innerHTML = `<div class="card p-3 mb-3"><div class="row g-2"><div class="col-12 col-md"><input type="search" class="form-control" id="jq" placeholder="Cari materi, kegiatan, refleksi..." aria-label="Cari jurnal" value="${esc(state.ui.jq)}"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="jm">Bulan</label><input type="month" class="form-control" id="jm" data-ui="month" value="${state.ui.month}"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="jd">Tanggal</label><input type="date" class="form-control" id="jd" data-ui="jdate" value="${state.ui.jdate || ''}"></div></div></div><div id="jList"></div>`;
+  $('#jq').oninput = e => { state.ui.jq = e.target.value; state.ui.jpage = 1; drawJournals(ek); };
+  drawJournals(ek);
+} };
+ACTIONS.jpage = el => { state.ui.jpage += +el.dataset.id; drawJournals(currentEk()); };
+ACTIONS.zoom = el => Swal.fire({ imageUrl: el.src, imageAlt: 'Foto kegiatan', showConfirmButton: false, showCloseButton: true, width: 800 });
+function journalForm(j = null) {
+  if (!semesterWritable()) return;
+  const ek = currentEk(); let photos = [...(j?.photos || [])];
+  const removed = [];
+  openForm({ title: j ? 'Ubah jurnal' : 'Tulis jurnal kegiatan', fields: [
+    { n: 'date', l: 'Tanggal kegiatan', type: 'date', value: j?.date || today(), req: true, max: today() },
+    { n: 'ekname', l: 'Ekstrakurikuler', value: ek.name, readonly: true },
+    ...JFIELDS.map(([n, l]) => ({ n, l, type: 'textarea', col: 12, value: j?.[n], req: n !== 'follow_up' && n !== 'reflection', rows: n === 'main_material' ? 2 : 3 })),
+    { n: 'files', l: 'Foto kegiatan (maks. 4)', type: 'file', accept: 'image/jpeg,image/png,image/webp', multiple: true, col: 12 }],
+    after: body => {
+      body.insertAdjacentHTML('beforeend', '<div class="photos mt-3" id="oldPh"></div>');
+      const draw = () => { $('#oldPh').innerHTML = photos.map((p, i) => `<div class="photo-item"><img data-ph="${esc(JSON.stringify(p))}" alt="Foto"><button type="button" data-rm="${i}" aria-label="Hapus foto">&times;</button></div>`).join(''); loadPhotos($('#oldPh')); };
+      draw(); $('#oldPh').onclick = e => { const b = e.target.closest('[data-rm]'); if (b) { removed.push(...photos.splice(+b.dataset.rm, 1)); draw(); } };
+    },
+    async onSubmit(v) {
+      if (v.date > today()) return 'Tanggal tidak boleh di masa depan.';
+      if (photos.length + v.files.length > 4) return 'Maksimal 4 foto per jurnal.';
+      const id = j?.id || newId('journals');
+      const images = await Promise.all(v.files.map(f => compressImage(f)));
+      const added = [];
+      for (const img of images) added.push(await uploadPhoto(img, ek.id, id));
+      try {
+        await save('journals', id, { extracurricular_id: ek.id, teacher_id: isAdmin() ? (ek.teacher_id || state.me.uid) : state.me.uid, teacher_name: isAdmin() ? (ek.teacher_name || state.me.name) : state.me.name, academic_year_id: state.period.yearId, semester_id: state.period.semId, date: v.date, ...Object.fromEntries(JFIELDS.map(([k]) => [k, v[k]])), photos: [...photos, ...added] }, !j);
+      } catch (e) { await Promise.all(added.map(deletePhoto)); throw e; }
+      await Promise.all(removed.map(deletePhoto));
+      await log(`${j ? 'Memperbarui' : 'Menulis'} jurnal ${ek.name} tanggal ${fdate(v.date)}`, ek.id); toast('Jurnal tersimpan');
+    } });
+}
+ACTIONS['add-journal'] = () => journalForm();
+ACTIONS['edit-journal'] = el => journalForm(byId('journals', el.dataset.id));
+ACTIONS['del-journal'] = el => {
+  if (!semesterWritable()) return;
+  const j = byId('journals', el.dataset.id);
+  del('Hapus jurnal?', fdate(j.date), async () => { await remove('journals', j.id); await Promise.all((j.photos || []).map(deletePhoto)); await log(`Menghapus jurnal tanggal ${fdate(j.date)}`, j.extracurricular_id); });
+};
+
+/* Penilaian */
+const gradeFinal = g => { const v = ASPECTS.map(([k]) => g[k]).filter(x => x !== null && x !== undefined && x !== ''); return v.length ? Math.round(v.reduce((a, b) => a + Number(b), 0) / v.length * 100) / 100 : null; };
+PAGES.nilai = { label: 'Penilaian', icon: 'star', roles: ['admin', 'guru'], render(el) {
+  const ek = activityHead(el, 'Penilaian Siswa'); if (!ek) return;
+  $('#body').innerHTML = '<div class="alert alert-light border small py-2">Nilai akhir = rata-rata aspek yang diisi. A ≥ 85 (Sangat Baik), B ≥ 75 (Baik), C ≥ 65 (Cukup), D &lt; 65 (Perlu Bimbingan).</div><div id="tbl"></div>';
+  const g = e => byId('grades', enrollId(e.student_id, ek.id, state.period.semId));
+  table($('#tbl'), { key: 'nilai', rows: rosterOf(ek.id), empty: ['Belum ada peserta', 'Tambahkan peserta sebelum menilai.'],
+    cols: [{ t: 'Nama', v: e => nameOf.student(e.student_id) }, { t: 'Kelas', v: e => nameOf.cls(e.class_id) }, { t: 'Nilai akhir', v: e => g(e)?.final_score ?? '', h: e => fnum(g(e)?.final_score) }, { t: 'Predikat', v: e => g(e)?.predicate || '', h: e => g(e)?.predicate ? chipStatus(g(e).predicate) : '-' }],
+    filters: [{ id: 'k', label: 'kelas', options: classOptions(state.period.yearId), get: e => e.class_id }],
+    actions: e => canWritePeriod() ? iconBtn('grade', e.student_id, 'pencil-square', g(e) ? 'Ubah nilai' : 'Beri nilai') : '' });
+} };
+ACTIONS.grade = el => {
+  if (!semesterWritable()) return;
+  const ek = currentEk(), sid = el.dataset.id, id = enrollId(sid, ek.id, state.period.semId), old = byId('grades', id);
+  const pct = attStats(D('attendance').filter(a => a.extracurricular_id === ek.id && a.student_id === sid)).pct;
+  openForm({ title: `Penilaian: ${nameOf.student(sid)}`, fields: [
+    ...ASPECTS.map(([n, l]) => ({ n, l, type: 'number', min: 0, max: 100, col: 4, value: old?.[n] ?? (n === 'attendance_score' && !old && pct !== null ? Math.round(pct) : ''), help: n === 'attendance_score' && pct !== null ? `Kehadiran: ${fnum(pct)}%` : '' })),
+    { n: 'description', l: 'Deskripsi perkembangan siswa', type: 'textarea', col: 12, value: old?.description, maxlength: 1000 },
+    { n: 'teacher_notes', l: 'Catatan guru', type: 'textarea', col: 12, value: old?.teacher_notes, maxlength: 1000 }],
+    after: body => {
+      body.insertAdjacentHTML('afterbegin', '<div class="alert alert-warning py-2" id="gPrev"></div>');
+      const f = () => { const n = gradeFinal(Object.fromEntries(ASPECTS.map(([k]) => [k, $('#f_' + k).value]))); $('#gPrev').innerHTML = `Nilai akhir: <b>${fnum(n)}</b> ${n === null ? '' : `· Predikat <b>${predicate(n)}</b> (${PREDICATE_TEXT[predicate(n)]})`}`; };
+      body.oninput = f; f();
+    },
+    async onSubmit(v) {
+      const scores = Object.fromEntries(ASPECTS.map(([k]) => [k, v[k] === '' ? null : Number(v[k])]));
+      const n = gradeFinal(scores);
+      if (n === null) return 'Isi minimal satu aspek penilaian.';
+      await writeMany([{ col: 'grades', id, isNew: !old, data: { student_id: sid, extracurricular_id: ek.id, teacher_id: isAdmin() ? (ek.teacher_id || state.me.uid) : state.me.uid, academic_year_id: state.period.yearId, semester_id: state.period.semId, ...scores, final_score: n, predicate: predicate(n), description: v.description, teacher_notes: v.teacher_notes } }]);
+      await log(`Menyimpan nilai ${nameOf.student(sid)} (${ek.name})`, ek.id); toast('Nilai tersimpan');
+    } });
+};
+
+/* ---------- 8. LAPORAN & EKSPOR ---------- */
+/* Satu definisi laporan {title, file, sections:[{title, head, rows}]} dipakai untuk pratinjau, cetak, PDF, dan Excel */
+const REPORTS = {
+  ekskul: 'Daftar Ekstrakurikuler', pembina: 'Daftar Guru Pembina', peserta: 'Daftar Peserta Ekstrakurikuler', perkelas: 'Rekap Peserta per Kelas',
+  absensi: 'Daftar Absensi', rekap: 'Rekap Kehadiran', jurnal: 'Jurnal Kegiatan', nilai: 'Rekap Nilai Ekstrakurikuler', kegiatan: 'Laporan Kegiatan Ekstrakurikuler'
+};
+const rf = { type: 'peserta', ek: '', guru: '', kelas: '', from: '', to: '' };
+const reportEks = f => myEkskul().filter(e => (!f.ek || e.id === f.ek) && (!f.guru || e.teacher_id === f.guru));
+const inRange = (d, f) => (!f.from || d >= f.from) && (!f.to || d <= f.to);
+const cls = sid => byId('students', sid)?.class_id || '';
+const stu = sid => byId('students', sid) || {};
+
+function sectionsFor(type, f) {
+  const eks = reportEks(f), ids = new Set(eks.map(e => e.id));
+  const okClass = sid => !f.kelas || cls(sid) === f.kelas;
+  const att = D('attendance').filter(a => ids.has(a.extracurricular_id) && okClass(a.student_id) && inRange(a.date, f));
+  const per = (fn, headRow) => eks.map(e => ({ title: `${e.name} · Pembina: ${e.teacher_name || '-'}`, head: headRow, rows: fn(e) }));
+  const roster = e => rosterOf(e.id).filter(x => okClass(x.student_id));
+  switch (type) {
+    case 'ekskul': return [{ head: ['No', 'Nama', 'Pembina', 'Hari/Waktu', 'Tempat', 'Peserta', 'Kuota', 'Status'], rows: eks.map((e, i) => [i + 1, e.name, e.teacher_name || '-', e.schedule, e.location, countPeserta(e.id), e.quota, e.status]) }];
+    case 'pembina': return [{ head: ['No', 'Nama guru', 'NIK', 'Email', 'No. HP', 'Ekstrakurikuler', 'Status'], rows: teachers().filter(t => (!f.guru || t.uid === f.guru) && (!f.ek || byId('ekskul', f.ek)?.teacher_id === t.uid)).map((t, i) => [i + 1, t.name, t.nik || '-', t.email, t.phone || '-', D('ekskul').filter(e => e.teacher_id === t.uid).map(e => e.name).join(', ') || '-', t.status]) }];
+    case 'peserta': return per(e => roster(e).map((x, i) => [i + 1, stu(x.student_id).nis || '-', nameOf.student(x.student_id), stu(x.student_id).gender || '-', nameOf.cls(x.class_id), x.status]), ['No', 'NIS', 'Nama siswa', 'L/P', 'Kelas', 'Status']);
+    case 'perkelas': {
+      // satu baris per siswa: seluruh siswa periode ini, termasuk yang belum mengikuti ekstrakurikuler
+      const joined = {};
+      activeEnroll().forEach(x => (joined[x.student_id] ||= []).push(x));
+      const all = new Set([...D('students').filter(s => s.status === 'aktif' && s.academic_year_id === state.period.yearId).map(s => s.id), ...Object.keys(joined)]);
+      // kelas diambil dari data keikutsertaan agar laporan periode lama tetap benar
+      const rows = [...all].map(sid => ({ name: nameOf.student(sid), classId: joined[sid]?.[0].class_id || cls(sid), list: joined[sid] || [] }))
+        .filter(r => (!f.kelas || r.classId === f.kelas) && (!(f.ek || f.guru) || r.list.some(x => ids.has(x.extracurricular_id))));
+      return [{ head: ['No', 'Nama', 'Kelas', 'Kegiatan Ekstra yang Diikuti'], rows: sortBy(rows, r => nameOf.cls(r.classId) + ' ' + r.name)
+        .map((r, i) => [i + 1, r.name, nameOf.cls(r.classId), r.list.map(x => nameOf.ek(x.extracurricular_id)).sort(byText).join(', ') || '-']) }];
+    }
+    case 'absensi': return per(e => sortBy(att.filter(a => a.extracurricular_id === e.id), a => a.date + a.session + nameOf.student(a.student_id)).map((a, i) => [i + 1, fdate(a.date), a.session, nameOf.student(a.student_id), nameOf.cls(cls(a.student_id)), STATUS[a.status], a.notes || '']), ['No', 'Tanggal', 'Sesi', 'Nama siswa', 'Kelas', 'Status', 'Keterangan']);
+    case 'rekap': return per(e => { const l = att.filter(a => a.extracurricular_id === e.id); return sortBy(rekapSiswa(l, [...new Set([...roster(e).map(x => x.student_id), ...l.map(a => a.student_id)])]), r => nameOf.student(r.sid)).map((r, i) => [i + 1, nameOf.student(r.sid), nameOf.cls(cls(r.sid)), r.H, r.I, r.S, r.A, r.meetings, pctText(r.pct)]); }, ['No', 'Nama siswa', 'Kelas', 'H', 'I', 'S', 'A', 'Pertemuan', '% Hadir']);
+    case 'jurnal': return per(e => sortBy(D('journals').filter(j => j.extracurricular_id === e.id && inRange(j.date, f)), j => j.date).map((j, i) => [i + 1, fdate(j.date), ...JFIELDS.map(([k]) => j[k] || '-'), (j.photos || []).length]), ['No', 'Tanggal', ...JFIELDS.map(x => x[1]), 'Foto']);
+    case 'nilai': return per(e => roster(e).map((x, i) => { const g = byId('grades', enrollId(x.student_id, e.id, state.period.semId)) || {}; return [i + 1, nameOf.student(x.student_id), nameOf.cls(x.class_id), ...ASPECTS.map(([k]) => fnum(g[k])), fnum(g.final_score), g.predicate || '-', g.description || '', g.teacher_notes || '']; }), ['No', 'Nama siswa', 'Kelas', ...ASPECTS.map(a => a[1]), 'Akhir', 'Predikat', 'Deskripsi', 'Catatan']);
+    default: return eks.flatMap(e => {
+      const one = { ...f, ek: e.id };
+      return [['peserta', 'Peserta'], ['rekap', 'Rekap kehadiran'], ['jurnal', 'Jurnal kegiatan'], ['nilai', 'Penilaian']].flatMap(([t, label]) => sectionsFor(t, one).map(s => ({ ...s, title: `${label} - ${e.name}` })));
+    });
+  }
+}
+function buildReport(type, f) {
+  const ek = f.ek ? byId('ekskul', f.ek) : null;
+  const info = [['Tahun pelajaran', nameOf.year(state.period.yearId)], ['Semester', nameOf.sem(state.period.semId)]];
+  if (ek) info.push(['Ekstrakurikuler', ek.name], ['Guru pembina', ek.teacher_name || '-']);
+  if (f.kelas) info.push(['Kelas', nameOf.cls(f.kelas)]);
+  if (f.from || f.to) info.push(['Rentang tanggal', `${f.from ? fdate(f.from) : 'awal'} s.d. ${f.to ? fdate(f.to) : 'sekarang'}`]);
+  const teacher = ek?.teacher_name || (f.guru ? teachers().find(t => t.uid === f.guru)?.name : '') || (isAdmin() ? '' : state.me.name);
+  return { title: REPORTS[type], info, teacher, sections: sectionsFor(type, f),
+    file: `${slug(REPORTS[type])}_${slug(ek?.name || 'semua')}_${slug(periodText())}${f.from || f.to ? `_${f.from || 'awal'}-${f.to || today()}` : ''}` };
+}
+const printDate = () => fdate(today(), { day: 'numeric', month: 'long', year: 'numeric' });
+const signatures = r => [['Mengetahui,', 'Kepala Sekolah', state.school.head_name, state.school.head_nip ? 'NIP. ' + state.school.head_nip : ''], [`Sleman, ${printDate()}`, 'Guru Pembina', r.teacher, '']];
+const tableHTML = s => `${s.title ? `<h3 class="h6 mt-3">${esc(s.title)}</h3>` : ''}<table class="table table-sm table-bordered rtable"><thead><tr>${s.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.rows.length ? s.rows.map(row => `<tr>${row.map((c, i) => `<td data-label="${esc(s.head[i])}">${esc(c)}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${s.head.length}">Belum ada data.</td></tr>`}</tbody></table>`;
+
+function printReport(r) {
+  $('#printArea').innerHTML = `<div class="kop"><b style="font-size:14pt">${esc(CONFIG.school.toUpperCase())}</b><div>${esc(state.school.address || 'Kabupaten Sleman, D.I. Yogyakarta')}</div></div>
+    <div style="text-align:center"><b>${esc(r.title.toUpperCase())}</b></div><p>${r.info.map(([k, v]) => `${esc(k)}: ${esc(v)}`).join('<br>')}<br>Tanggal cetak: ${printDate()}</p>
+    ${r.sections.map(tableHTML).join('')}<div class="ttd">${signatures(r).map(([a, b, n, nip]) => `<div>${esc(a)}<br>${b}<br><br><br><br><b><u>${esc(n || '..............................')}</u></b><br>${esc(nip)}</div>`).join('')}</div>`;
+  window.print();
+}
+function pdfReport(r) {
+  const wide = r.sections.some(s => s.head.length > 7);
+  const pdf = new window.jspdf.jsPDF({ orientation: wide ? 'landscape' : 'portrait', unit: 'mm', format: 'a4' });
+  const W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight(), M = 14;
+  const text = (t, x, y, o = {}) => { pdf.setFont('helvetica', o.bold ? 'bold' : 'normal'); pdf.setFontSize(o.size || 10); pdf.text(String(t), x, y, { align: o.align || 'left' }); };
+  let x = M;
+  if (state.school.logo) { try { pdf.addImage(state.school.logo, 'PNG', M, 8, 18, 18); } catch (e) { console.warn(e); } }
+  text(CONFIG.school.toUpperCase(), W / 2, 14, { bold: true, size: 14, align: 'center' });
+  text(state.school.address || 'Kabupaten Sleman, D.I. Yogyakarta', W / 2, 20, { size: 9, align: 'center' });
+  pdf.setDrawColor(202, 40, 81); pdf.setLineWidth(.8); pdf.line(M, 28, W - M, 28);
+  text(r.title.toUpperCase(), W / 2, 35, { bold: true, size: 12, align: 'center' });
+  let y = 42;
+  [...r.info, ['Tanggal cetak', printDate()]].forEach(([k, v]) => { text(k, x, y); text(': ' + v, x + 34, y); y += 5; });
+  r.sections.forEach(s => {
+    if (s.title) { if (y > H - 45) { pdf.addPage(); y = 18; } y += 3; text(s.title, M, y, { bold: true }); y += 2; }
+    pdf.autoTable({ startY: y + 1, head: [s.head], body: s.rows.length ? s.rows : [[{ content: 'Belum ada data.', colSpan: s.head.length }]], margin: { left: M, right: M, bottom: 18 }, theme: 'grid',
+      styles: { fontSize: s.head.length > 10 ? 7 : 8.5, cellPadding: 1.6, overflow: 'linebreak', valign: 'top' }, headStyles: { fillColor: [202, 40, 81], textColor: 255 }, alternateRowStyles: { fillColor: [255, 246, 232] } });
+    y = pdf.lastAutoTable.finalY + 6;
+  });
+  if (y > H - 55) { pdf.addPage(); y = 20; }
+  signatures(r).forEach(([a, b, n, nip], i) => {
+    const cx = i ? W - M - 35 : M + 35;
+    text(a, cx, y + 4, { align: 'center' }); text(b, cx, y + 9, { align: 'center' });
+    text(n || '..............................', cx, y + 32, { bold: true, align: 'center' }); if (nip) text(nip, cx, y + 37, { align: 'center' });
+  });
+  const pages = pdf.getNumberOfPages();
+  for (let i = 1; i <= pages; i++) { pdf.setPage(i); pdf.setTextColor(120); text(`SPEKTRA - ${CONFIG.school}`, M, H - 7, { size: 8 }); text(`Halaman ${i} dari ${pages}`, W - M, H - 7, { size: 8, align: 'right' }); }
+  pdf.save(r.file + '.pdf');
+}
+/* Excel: satu sheet per bagian agar filter data berfungsi */
+function xlsxReport(r) {
+  const wb = XLSX.utils.book_new(), used = new Set();
+  const border = { top: { style: 'thin' }, bottom: { style: 'thin' }, left: { style: 'thin' }, right: { style: 'thin' } };
+  const sections = r.sections.length ? r.sections : [{ head: ['Keterangan'], rows: [['Belum ada data']] }];
+  sections.forEach((s, n) => {
+    const top = [[CONFIG.school], [r.title], ...r.info.map(([k, v]) => [`${k}: ${v}`]), [s.title || ''], []], start = top.length;
+    const ws = XLSX.utils.aoa_to_sheet([...top, s.head, ...s.rows]);
+    for (let R = start; R <= start + s.rows.length; R++) s.head.forEach((_, C) => {
+      const a = XLSX.utils.encode_cell({ r: R, c: C }); ws[a] ||= { t: 's', v: '' };
+      ws[a].s = { border, alignment: { vertical: 'top', wrapText: true }, ...(R === start ? { font: { bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: 'CA2851' } } } : {}) };
+    });
+    ['A1', 'A2'].forEach(a => { if (ws[a]) ws[a].s = { font: { bold: true, sz: 13 } }; });
+    ws['!cols'] = s.head.map((h, c) => ({ wch: Math.min(45, Math.max(h.length + 3, ...s.rows.map(row => String(row[c] ?? '').length + 2), 6)) }));
+    ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: start, c: 0 }, e: { r: start + s.rows.length, c: s.head.length - 1 } }) };
+    let name = (s.title || r.title).replace(/[\[\]:*?\/\\]/g, ' ').slice(0, 28).trim() || 'Data';
+    while (used.has(name.toLowerCase())) name = name.slice(0, 25) + ' ' + (n + 1);
+    used.add(name.toLowerCase());
+    XLSX.utils.book_append_sheet(wb, ws, name);
+  });
+  XLSX.writeFile(wb, r.file + '.xlsx');
+}
+const OUTPUT = { print: printReport, pdf: pdfReport, xlsx: xlsxReport };
+
+PAGES.laporan = { label: 'Laporan', icon: 'file-earmark-bar-graph', roles: ['admin', 'guru'], render(el) {
+  const types = Object.entries(REPORTS).filter(([k]) => isAdmin() || !['ekskul', 'pembina', 'perkelas'].includes(k));
+  if (!types.some(t => t[0] === rf.type)) rf.type = 'peserta';
+  if (!isAdmin()) { rf.guru = ''; if (!myEkskul().some(e => e.id === rf.ek)) rf.ek = myEkskul()[0]?.id || ''; }
+  const sel = (key, label, options, all) => `<div class="col-6 col-md-3"><label class="form-label" for="r_${key}">${label}</label><select class="form-select" id="r_${key}" data-rf="${key}">${opts(options, key === 'year' ? state.period.yearId : key === 'sem' ? state.period.semId : rf[key], all)}</select></div>`;
+  const report = state.period.semId ? buildReport(rf.type, rf) : null;
+  const previewMax = rf.type === 'perkelas' ? Infinity : 25;
+  el.innerHTML = head('Laporan dan Rekapitulasi', periodText(), btn('report', 'Cetak', 'printer', 'btn-outline-primary', 'data-id="print"') + btn('report', 'Download PDF', 'file-earmark-pdf', 'btn-danger', 'data-id="pdf"') + btn('report', 'Download Excel', 'file-earmark-excel', 'btn-success', 'data-id="xlsx"')) +
+    `<div class="card p-3 mb-3"><div class="row g-2">
+    <div class="col-12 col-md-6"><label class="form-label" for="r_type">Jenis laporan</label><select class="form-select" id="r_type" data-rf="type">${opts(types, rf.type)}</select></div>
+    ${sel('year', 'Tahun pelajaran', yearOptions())}
+    ${sel('sem', 'Semester', D('semesters').filter(s => s.academic_year_id === state.period.yearId).map(s => [s.id, s.name]).sort())}
+    ${sel('ek', 'Ekstrakurikuler', myEkskul().map(e => [e.id, e.name]), isAdmin() ? 'Semua' : undefined)}
+    ${isAdmin() ? sel('guru', 'Guru', teachers().map(t => [t.uid, t.name]), 'Semua') : ''}
+    ${sel('kelas', 'Kelas', classOptions(state.period.yearId), 'Semua')}
+    <div class="col-6 col-md-3"><label class="form-label" for="r_from">Dari tanggal</label><input type="date" class="form-control" id="r_from" data-rf="from" value="${rf.from}"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="r_to">Sampai tanggal</label><input type="date" class="form-control" id="r_to" data-rf="to" value="${rf.to}"></div></div></div>
+    <div class="card p-3"><h2 class="h6">Pratinjau: ${esc(REPORTS[rf.type])}</h2>${report?.sections.length ? report.sections.map(s => tableHTML({ ...s, rows: s.rows.slice(0, previewMax) }) + (s.rows.length > previewMax ? `<div class="small mb-2">Menampilkan ${previewMax} dari ${s.rows.length} baris. Hasil unduhan memuat semuanya.</div>` : '')).join('') : emptyState('Belum ada data laporan', 'Pilih periode atau filter lain.')}</div>`;
+} };
+ACTIONS.report = el => { if (!state.period.semId) return toast('Belum ada periode', 'warning'); busy(async () => OUTPUT[el.dataset.id](buildReport(rf.type, rf))); };
+ACTIONS['journal-export'] = el => busy(async () => OUTPUT[el.dataset.id](buildReport('jurnal', { ek: state.ui.ek, from: state.ui.jdate || (state.ui.month ? state.ui.month + '-01' : ''), to: state.ui.jdate || (state.ui.month ? state.ui.month + '-31' : '') })));
+const studentReport = () => ({ title: 'Data Siswa', file: `data-siswa_${slug(periodText())}`, teacher: '', info: [['Tahun pelajaran', nameOf.year(state.period.yearId)], ['Semester', nameOf.sem(state.period.semId)]],
+  sections: [{ head: ['No', 'NIS', 'NISN', 'Nama', 'JK', 'Kelas', 'Status'], rows: sortBy(D('students').filter(s => { const f = state.tables.siswa?.f || {}; return (!f.k || s.class_id === f.k) && (!f.g || s.gender === f.g); }), s => nameOf.cls(s.class_id) + s.name).map((s, i) => [i + 1, s.nis, s.nisn || '', s.name, s.gender, nameOf.cls(s.class_id), s.status]) }] });
+ACTIONS['xls-siswa'] = () => busy(async () => xlsxReport(studentReport()));
+ACTIONS['pdf-siswa'] = () => busy(async () => pdfReport(studentReport()));
+ACTIONS['template-siswa'] = () => {
+  const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet([['NIS', 'NISN', 'Nama', 'JK', 'Kelas']]);
+  ws['!cols'] = [12, 14, 30, 6, 10].map(wch => ({ wch })); XLSX.utils.book_append_sheet(wb, ws, 'Siswa'); XLSX.writeFile(wb, 'format-impor-siswa.xlsx');
+};
+
+/* ---------- 9. APLIKASI: profil, pengaturan, router, autentikasi ---------- */
+PAGES.profil = { label: 'Profil', icon: 'person', roles: ['admin', 'guru'], hidden: true, render(el) {
+  const m = state.me;
+  el.innerHTML = head('Profil Saya') + `<div class="card p-3" style="max-width:640px"><dl class="row mb-3">${[['Nama', m.name], ['Email', m.email], ['Username', m.username || '-'], ['Peran', m.role === 'admin' ? 'Admin' : 'Guru Ekstrakurikuler'], ['Nomor HP', m.phone || '-']].map(([k, v]) => `<dt class="col-4">${k}</dt><dd class="col-8">${esc(v)}</dd>`).join('')}</dl>
+    <div class="d-flex gap-2 flex-wrap">${btn('edit-profile', 'Ubah profil', 'pencil')}${btn('edit-password', 'Ubah password', 'key', 'btn-outline-primary')}</div></div>`;
+} };
+ACTIONS['edit-profile'] = () => openForm({ title: 'Ubah profil', fields: [{ n: 'name', l: 'Nama lengkap', value: state.me.name, req: true, col: 12 }, { n: 'phone', l: 'Nomor HP', value: state.me.phone, pattern: '[0-9+ \\-]{8,18}', col: 12 }],
+  async onSubmit(v) {
+    await updateDoc(docRef('users', state.me.uid), { name: v.name, phone: v.phone, updatedAt: serverTimestamp(), updatedBy: state.me.uid });
+    await writeMany(D('ekskul').filter(e => e.teacher_id === state.me.uid).map(e => ({ col: 'ekskul', id: e.id, data: { teacher_name: v.name } })));
+    toast('Profil diperbarui');
+  } });
+ACTIONS['edit-password'] = () => openForm({ title: 'Ubah password', fields: [{ n: 'old', l: 'Password saat ini', type: 'password', req: true, col: 12 }, { n: 'a', l: 'Password baru', type: 'password', req: true, col: 12, help: 'Minimal 8 karakter.' }, { n: 'b', l: 'Ulangi password baru', type: 'password', req: true, col: 12 }],
+  async onSubmit(v) {
+    if (v.a.length < 8) return 'Password baru minimal 8 karakter.';
+    if (v.a !== v.b) return 'Konfirmasi password tidak sama.';
+    await reauthenticateWithCredential(auth.currentUser, EmailAuthProvider.credential(auth.currentUser.email, v.old));
+    await updatePassword(auth.currentUser, v.a); toast('Password diubah');
+  } });
+
+PAGES.pengaturan = { label: 'Pengaturan', icon: 'gear', roles: ['admin'], render(el) {
+  el.innerHTML = head('Pengaturan') + `<div class="card p-3" style="max-width:640px"><div class="d-flex align-items-center gap-3 mb-3"><div class="logo" style="width:64px;height:64px">${state.school.logo ? `<img src="${safeImg(state.school.logo)}" alt="Logo">` : 'S'}</div><div><b>${esc(CONFIG.school)}</b><div class="small">${esc(state.school.address || 'Alamat belum diisi')}</div></div></div>
+    <dl class="row"><dt class="col-5">Kepala sekolah</dt><dd class="col-7">${esc(state.school.head_name || '-')}</dd><dt class="col-5">NIP</dt><dd class="col-7">${esc(state.school.head_nip || '-')}</dd><dt class="col-5">Batas guru mengedit absensi</dt><dd class="col-7">${editDays()} hari</dd></dl>
+    <div>${btn('edit-settings', 'Ubah pengaturan', 'pencil')}</div></div>`;
+} };
+ACTIONS['edit-settings'] = () => openForm({ title: 'Pengaturan sekolah', fields: [
+  { n: 'logo', l: 'Logo sekolah', type: 'file', accept: 'image/png,image/jpeg,image/webp', col: 12, help: 'Dikosongkan = logo tidak berubah.' },
+  { n: 'address', l: 'Alamat sekolah', value: state.school.address, col: 12, maxlength: 160 },
+  { n: 'head_name', l: 'Nama kepala sekolah', value: state.school.head_name }, { n: 'head_nip', l: 'NIP kepala sekolah', value: state.school.head_nip },
+  { n: 'edit_days', l: 'Batas edit absensi oleh guru (hari)', type: 'number', min: 0, max: 365, value: editDays(), req: true, col: 12 }],
+  async onSubmit(v) {
+    const logo = v.logo[0] ? await compressImage(v.logo[0], 200, .9, 'image/png') : (state.school.logo || '');
+    await setDoc(doc(db, 'settings', 'school'), { logo, address: v.address, head_name: v.head_name, head_nip: v.head_nip, ...meta() }, { merge: true });
+    await setDoc(doc(db, 'settings', 'active'), { edit_days: Number(v.edit_days), ...meta() }, { merge: true });
+    toast('Pengaturan disimpan');
+  } });
+
+const MENU = { admin: ['dashboard', 'tahun', 'ekskul', 'guru', 'kelas', 'siswa', 'peserta', 'absensi', 'jurnal', 'nilai', 'laporan', 'pengaturan'], guru: ['dashboard', 'peserta', 'absensi', 'jurnal', 'nilai', 'laporan'] };
+const BOTTOM = { admin: ['dashboard', 'siswa', 'peserta', 'laporan'], guru: ['dashboard', 'peserta', 'absensi', 'jurnal', 'nilai'] };
+let route = 'dashboard';
+function drawNav() {
+  const link = k => `<a href="#${k}" class="${route === k ? 'active' : ''}" title="${PAGES[k].label}" ${route === k ? 'aria-current="page"' : ''}><i class="bi bi-${PAGES[k].icon}"></i><span class="lbl">${PAGES[k].label}</span></a>`;
+  $('#navSide').innerHTML = $('#navDrawer').innerHTML = MENU[state.me.role].map(link).join('');
+  $('#navBottom').innerHTML = BOTTOM[state.me.role].map(link).join('') + (isAdmin() ? '<button type="button" data-bs-toggle="offcanvas" data-bs-target="#drawer"><i class="bi bi-three-dots"></i><span>Lainnya</span></button>' : '');
+}
+function drawChrome() {
+  $$('.js-logo').forEach(l => { l.innerHTML = safeImg(state.school.logo) ? `<img src="${safeImg(state.school.logo)}" alt="Logo sekolah">` : 'S'; });
+  if (!state.me) return;
+  $('#uName').textContent = state.me.name; $('#uRole').textContent = isAdmin() ? 'Admin' : 'Guru'; $('#avatar').textContent = initials(state.me.name);
+  $('#periodChip').textContent = state.period.semId ? periodText() : 'Belum ada periode aktif';
+  const seen = millis(state.me.last_seen), fresh = sortedLogs().filter(l => l.createdBy !== state.me.uid && millis(l.createdAt) > seen).length;
+  $('#bellCount').hidden = !fresh; $('#bellCount').textContent = fresh;
+  $('#notifList').innerHTML = `<div class="p-2 px-3"><b>Notifikasi</b>${logList(15)}</div>`;
+}
+const masterReady = () => ['years', 'semesters', 'classes', 'students', 'ekskul', 'users'].every(k => state.ready[k]);
+function render() {
+  if (!state.me) return;
+  drawNav(); drawChrome();
+  charts.splice(0).forEach(c => c.destroy());
+  const view = $('#view');
+  view.oninput = view.onchange = view.onclick = null;
+  if (!masterReady() || (state.period.semId && !PERIODIC.every(k => state.ready[k]))) { view.innerHTML = skeleton(); return; }
+  try { PAGES[route].render(view); }
+  catch (e) { console.error(e); view.innerHTML = `<div class="card">${emptyState('Halaman gagal ditampilkan', errText(e), 'exclamation-triangle')}</div>`; }
+  document.title = `${PAGES[route].label} | SPEKTRA`;
+}
+/* Data realtime masuk: render ulang, tetapi jangan mengganggu pengguna yang sedang mengetik */
+let timer;
+function scheduleRender() {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    const a = document.activeElement;
+    if (a && $('#view').contains(a) && a.matches('input:not([type=checkbox]),textarea')) { drawChrome(); a.addEventListener('blur', scheduleRender, { once: true }); return; }
+    render();
+  }, 120);
+}
+function onData(name) { if (name === 'ekskul' || name === 'semesters') watchPeriod(); scheduleRender(); }
+
+const leaveOk = async () => { if (!state.dirty) return true; const ok = await confirmBox('Perubahan belum disimpan', 'Tinggalkan tanpa menyimpan?', 'Tinggalkan'); if (ok) state.dirty = false; return ok; };
+async function navigate() {
+  if (!state.me) return;
+  const want = location.hash.slice(1) || 'dashboard';
+  // proteksi rute: halaman di luar hak akses dialihkan ke dashboard
+  const allowed = PAGES[want] && PAGES[want].roles.includes(state.me.role);
+  if (want !== route && !await leaveOk()) { history.replaceState(null, '', '#' + route); return; }
+  if (!allowed) { history.replaceState(null, '', '#dashboard'); toast('Anda tidak memiliki akses ke halaman tersebut', 'warning'); }
+  route = allowed ? want : 'dashboard';
+  if (!['absensi'].includes(route)) state.ui.tab = 'input';
+  bootstrap.Offcanvas.getInstance($('#drawer'))?.hide();
+  render(); window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', navigate);
+window.addEventListener('beforeunload', e => { if (state.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  if (el.dataset.act === 'logout') { leaveOk().then(ok => ok && signOut(auth).then(() => { location.hash = ''; location.reload(); })); return; }
+  ACTIONS[el.dataset.act]?.(el);
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.dataset.ui) {
+    if (['ek', 'date', 'session'].includes(t.dataset.ui) && !await leaveOk()) { t.value = state.ui[t.dataset.ui]; return; }
+    state.ui[t.dataset.ui] = t.value || (t.dataset.ui === 'date' ? today() : ''); state.ui.jpage = 1; render();
+  }
+  if (t.dataset.rf) {
+    const k = t.dataset.rf;
+    if (k === 'year') { const s = D('semesters').find(x => x.academic_year_id === t.value && x.name === 'Ganjil'); setPeriod(t.value, s?.id || ''); }
+    else if (k === 'sem') setPeriod(state.period.yearId, t.value);
+    else { rf[k] = t.value; render(); }
+  }
+});
+function setPeriod(yearId, semId) {
+  if (state.period.semId === semId && state.period.yearId === yearId) return;
+  state.period = { yearId, semId }; rf.kelas = ''; watchPeriod(); scheduleRender();
+}
+$('#collapseBtn').onclick = () => document.body.classList.toggle('collapsed');
+$('#bell').addEventListener('click', () => { if (!$('#bellCount').hidden) updateDoc(docRef('users', state.me.uid), { last_seen: serverTimestamp() }).catch(e => console.warn(e)); });
+
+/* Autentikasi */
+const showError = msg => { const e = $('#authErr'); e.textContent = msg; e.hidden = !msg; };
+/* Username dipetakan ke email melalui koleksi usernames (hanya bisa dibaca per dokumen, tidak bisa didaftar) */
+async function toEmail(input) {
+  if (input.includes('@')) return input;
+  const u = input.toLowerCase();
+  if (!/^[a-z0-9._]{3,30}$/.test(u)) throw { code: 'auth/invalid-credential' };
+  const s = await getDoc(doc(db, 'usernames', u));
+  if (!s.exists()) throw { code: 'auth/invalid-credential' };
+  return s.data().email;
+}
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); showError('');
+  const user = $('#lUser').value.trim(), pass = $('#lPass').value, b = $('#loginBtn');
+  if (!user || !pass) return showError('Isi email/username dan password.');
+  b.disabled = true; b.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Masuk...';
+  try { await signInWithEmailAndPassword(auth, await toEmail(user), pass); }
+  catch (ex) { showError(errText(ex)); }
+  b.disabled = false; b.textContent = 'Masuk';
+});
+$('#togglePass').onclick = () => { const p = $('#lPass'); p.type = p.type === 'password' ? 'text' : 'password'; };
+$('#forgot').onclick = async () => {
+  const user = $('#lUser').value.trim(); showError('');
+  if (!user) return showError('Isi email atau username terlebih dahulu.');
+  await busy(async () => { await sendPasswordResetEmail(auth, await toEmail(user)); Swal.fire({ icon: 'success', title: 'Cek email Anda', text: 'Jika akun terdaftar, tautan reset password sudah dikirim.', confirmButtonColor: '#CA2851' }); });
+};
+
+let unsubscribers = [];
+function reset() {
+  unsubscribers.forEach(u => u()); unsubscribers = [];
+  Object.keys(listeners).forEach(stop); periodKey = '';
+  Object.assign(state, { me: null, data: {}, ready: {}, dirty: false });
+}
+function showLogin(msg) {
+  $('#auth').hidden = false; $('#app').hidden = true; $('#navBottom').hidden = true;
+  $('#loginForm').hidden = false; $('#authMsg').textContent = 'Gunakan akun yang diberikan sekolah.';
+  if (msg) showError(msg);
+}
+unsubscribers = [];
+onSnapshot(doc(db, 'settings', 'school'), s => { state.school = s.data() || {}; drawChrome(); if (route === 'pengaturan') scheduleRender(); }, e => console.warn(e));
+
+onAuthStateChanged(auth, user => {
+  reset();
+  if (!user) return showLogin();
+  $('#authMsg').textContent = 'Memuat data...'; $('#loginForm').hidden = true;
+  const deny = async msg => { reset(); await signOut(auth); showLogin(msg); };
+  unsubscribers.push(onSnapshot(doc(db, 'users', user.uid), snap => {
+    const me = snap.data();
+    if (!me || !['admin', 'guru'].includes(me.role)) return deny('Akun ini belum terdaftar sebagai pengguna SPEKTRA.');
+    if (me.status !== 'aktif') return deny('Akun Anda dinonaktifkan. Hubungi admin.');
+    const first = !state.me;
+    state.me = { ...me, uid: user.uid };
+    if (!first) return scheduleRender();
+    $('#auth').hidden = true; $('#app').hidden = false; $('#navBottom').hidden = false;
+    route = 'dashboard';
+    unsubscribers.push(onSnapshot(doc(db, 'settings', 'active'), s => {
+      const a = s.data() || {}, changed = a.active_semester_id !== state.settings.active_semester_id || !state.period.semId;
+      state.settings = a;
+      if (changed) setPeriod(a.active_year_id || '', a.active_semester_id || '');
+      scheduleRender();
+    }, e => toast(errText(e), 'error')));
+    watchMaster(); navigate();
+  }, e => deny(errText(e))));
+});
+</script>
+</body>
+</html>
